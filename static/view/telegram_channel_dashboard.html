@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>东南亚大事件 · 情报可视化</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+:root{--bg:#0a0d12;--panel:#10141c;--panel2:#141a24;--line:#222b38;--ink:#d9e0ea;--dim:#7e8a9a;--red:#ff4d4d;--amber:#ffb224;--teal:#2dd4bf;--blue:#6ea8fe;--violet:#b58cff;--mono:'IBM Plex Mono',monospace;--sans:'Noto Sans SC',sans-serif;--disp:'ZCOOL QingKe HuangYou',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+.tlp{background:var(--red);color:#0a0d12;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-align:center;padding:5px 8px}
+header{padding:38px 0 22px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);color:var(--red);font-size:12px;letter-spacing:.25em;margin-bottom:10px}
+h1{font-family:var(--disp);font-size:52px;font-weight:400;line-height:1.15;letter-spacing:.04em}
+h1 .thin{color:var(--dim);font-size:26px;display:block;margin-top:6px;letter-spacing:.12em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.meta b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.stat{background:var(--panel);padding:14px 16px}
+.stat .n{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--amber)}
+.stat .n.red{color:var(--red)}
+.stat .l{font-size:12px;color:var(--dim);margin-top:2px}
+section{margin-top:44px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-left:3px solid var(--red);padding-left:12px;margin-bottom:6px}
+.sec-h .idx{font-family:var(--mono);color:var(--red);font-size:13px;font-weight:600}
+.sec-h h2{font-family:var(--disp);font-size:26px;font-weight:400;letter-spacing:.06em}
+.sec-note{color:var(--dim);font-size:12.5px;margin:0 0 14px 15px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:16px;position:relative}
+.panel::before{content:"";position:absolute;top:-1px;left:-1px;width:14px;height:14px;border-top:2px solid var(--red);border-left:2px solid var(--red)}
+.chart{width:100%}
+.kj{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}
+.kj .card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--amber);padding:14px 16px}
+.kj .tag{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:.15em}
+.kj .t{font-weight:700;font-size:14.5px;margin:6px 0 4px}
+.kj .d{color:var(--dim);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}h1{font-size:38px}}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.pcard{background:var(--panel);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px}
+.pcard .head{display:flex;justify-content:space-between;align-items:baseline}
+.pcard .h{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--amber)}
+.pcard .role{font-size:11.5px;color:var(--dim)}
+.pcard .nums{display:flex;gap:18px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.pcard .nums b{color:var(--ink);font-size:15px;display:block}
+.spark{display:flex;align-items:flex-end;gap:2px;height:34px}
+.spark i{flex:1;background:var(--teal);min-width:2px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11px;font-family:var(--mono);border:1px solid var(--line);color:var(--dim);padding:1px 8px}
+.chip b{color:var(--teal)}
+.quote{border-left:2px solid var(--line);padding-left:10px;color:var(--dim);font-size:12px;max-height:96px;overflow:hidden}
+.quote .qd{font-family:var(--mono);font-size:10.5px;color:var(--red);display:block;margin-bottom:2px}
+.verdict{font-size:12.5px;color:var(--ink);background:var(--panel2);border:1px dashed var(--line);padding:8px 10px}
+.verdict b{color:var(--red)}
+.tl{border-left:1px solid var(--line);margin-left:8px;padding-left:22px;display:flex;flex-direction:column;gap:16px}
+.tl .ev{position:relative}
+.tl .ev::before{content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;background:var(--bg);border:2px solid var(--red)}
+.tl .ev.mild::before{border-color:var(--amber)}
+.tl .d{font-family:var(--mono);font-size:12px;color:var(--red);font-weight:600}
+.tl .ev.mild .d{color:var(--amber)}
+.tl .t{font-size:13.5px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--dim);margin-bottom:8px;font-family:var(--mono)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:12px}
+footer .mono{font-family:var(--mono);font-size:11px}
+.warn{border:1px solid var(--red);color:var(--red);font-size:12px;padding:8px 12px;margin-top:14px;font-family:var(--mono)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJHZH273HM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TJHZH273HM');
+</script>
+</head>
+<body>
+<div class="tlp">RED QUEEN — 情报分析 · 数据已脱敏 · 禁止外传</div>
+<div class="wrap">
+<header>
+  <div class="kicker"> TG-2029222675</div>
+  <h1>东南亚大事件<span class="thin">Telegram 黑灰产频道 · 全景可视化分析</span></h1>
+  <div class="meta">
+    <span>数据窗口 <b>2024-04-04 → 2026-11-23</b></span>
+    <span>分析日期 <b>2026-12-04</b></span>
+    <span>方法 <b>导出聊天记录</b></span>
+    <span>曾用名 <b>迎客松供需 → 滴滴供需 → 滴滴社工</b></span>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">1,849</div><div class="l">正文消息（100% 频道单主体发布）</div></div>
+    <div class="stat"><div class="n">1,529 / 243</div><div class="l">配图 / 视频（未随导出，分析盲区）</div></div>
+    <div class="stat"><div class="n red">~100 / ~173</div><div class="l">手机号 / 身份证号出现次数</div></div>
+    <div class="stat"><div class="n">48 / 60</div><div class="l">关系图谱实体 / 共现边</div></div>
+    <div class="stat"><div class="n red">836</div><div class="l">含"悬赏"话术消息</div></div>
+  </div>
+  <div class="kj">
+    <div class="card"><div class="tag">KJ-1 · 置信度 高</div><div class="t">三合一商业模式</div><div class="d">免费曝光引流 + 付费查档（开盒）变现 + 电诈/赌博广告位出租。</div></div>
+    <div class="card"><div class="tag">KJ-2 · 置信度 高</div><div class="t">开盒业务常态化</div><div class="d">客服 @dddb 全天接单：户籍、微信反查、婚姻生育记录、社交平台反查实名，收徒 688 元。</div></div>
+    <div class="card"><div class="tag">KJ-3 · 置信度 中</div><div class="t">暴力悬赏更像引流话术</div><div class="d">"1500 万猎杀"通告无资金/行动佐证，符合骗定金结构；但已构成暴力煽动。</div></div>
+    <div class="card"><div class="tag">KJ-4 · 置信度 高</div><div class="t">电诈生态广告渠道</div><div class="d">手机口项目 80-85U/半小时持续投放两年半；NG28 等赌博平台重金置顶。</div></div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-h"><span class="idx">01</span><h2>发展趋势 · 主题演变</h2></div>
+  <p class="sec-note">月度消息量按内容类别堆叠（多标签）。红色阴影为空窗期（2025-08~11、2026-04~07，疑似封号换壳或删帖）。2025 年起「查档/开盒」广告稳定进入前三，变现重心转向个人信息交易。</p>
+  <div class="panel"><div id="trend" class="chart" style="height:380px"></div></div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="idx">02</span><h2>关键词云 · 黑话图谱</h2></div>
+  <p class="sec-note">左：领域词典全量词频（已剔除私人当事人姓名，避免二次传播）；右：频道原生话题标签 TOP15。「曝光/园区/悬赏/开户」构成内容四极。</p>
+  <div class="grid2">
+    <div class="panel"><div id="cloud" class="chart" style="height:360px"></div></div>
+    <div class="panel"><div id="tags" class="chart" style="height:360px"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="idx">03</span><h2>人物与实体关系图谱</h2></div>
+  <p class="sec-note">连边 = 同帖共现（权重为共现次数），<b style="color:var(--amber)">不代表已证实的真实关系</b>。人物节点均为频道指控/起底对象（多为公开案件或在逃人员），已剔除普通受害者。可拖拽节点、滚轮缩放、悬停查看详情。</p>
+  <div class="panel">
+    <div class="legend">
+      <span><i style="background:#ff4d4d"></i>频道本体</span>
+      <span><i style="background:#ffb224"></i>运营/客服账号</span>
+      <span><i style="background:#2dd4bf"></i>组织/园区</span>
+      <span><i style="background:#b58cff"></i>平台/站点</span>
+      <span><i style="background:#6ea8fe"></i>被指控人物</span>
+    </div>
+    <div id="graph" class="chart" style="height:560px"></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="idx">04</span><h2>典型账号画像</h2></div>
+  <p class="sec-note">频道为单主体广播，无群成员互动；"用户"画像即出镜账号。活跃曲线为该账号被提及的月度分布。引语已脱敏。</p>
+  <div class="profiles" id="profiles"></div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="idx">05</span><h2>地理指向 · 犯罪生态坐标</h2></div>
+  <p class="sec-note">按含地名的消息条数统计。柬埔寨（西港/金边/波贝/波哥山）与缅甸（妙瓦底/水沟谷/果敢）为内容双核心，泰国为中转与藏匿指向。</p>
+  <div class="panel"><div id="geo" class="chart" style="height:340px"></div></div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="idx">06</span><h2>关键事件时间线</h2></div>
+  <p class="sec-note">红点 = 高风险节点；黄点 = 运营节点。</p>
+  <div class="panel"><div class="tl">
+    <div class="ev mild"><div class="d">2024-04-04</div><div class="t">建频道，初始名「迎客松供需」——供需广告起家。</div></div>
+    <div class="ev"><div class="d">2024-05-03 ~ 05-18</div><div class="t">蹭重庆"胖猫"事件热点：首发人肉+悬赏帖（宣称众筹 730 万），升级至 1500 万"猎杀通告"，组织千人投票、宣称定金已备。附完整当事人 PII。</div></div>
+    <div class="ev mild"><div class="d">2024-05-15</div><div class="t">@dddb 定型为商务客服；"团饭"发饭钱经营江湖人设。</div></div>
+    <div class="ev"><div class="d">2024-05-29</div><div class="t">【龍彦集团】手机口广告开始投放（@dabilao，80-85U/半小时），持续至导出末条。</div></div>
+    <div class="ev mild"><div class="d">2024-08-13</div><div class="t">查档价目表模板化（#业务收费价格 ×55），拜师 688 元。</div></div>
+    <div class="ev"><div class="d">2024-08-18</div><div class="t">NG28/南宫赌博平台"重金置顶一个月"，下载入口为裸 IP 103.54.60[.]22:8866。</div></div>
+    <div class="ev mild"><div class="d">2025-01 ~ 03</div><div class="t">缅北/柬埔寨园区人物起底密集期：果敢家族、波哥山索卡利华、KK 园区主管（附全家户籍）。</div></div>
+    <div class="ev mild"><div class="d">2025-07-18</div><div class="t">查档子频道「滴滴社工」@didishegong 上线，作业务样品展示库。</div></div>
+    <div class="ev"><div class="d">2025-07-26</div><div class="t">曝光某千万粉丝网红全家三代户籍——普通公民 PII 泄露典型样本。</div></div>
+    <div class="ev mild"><div class="d">2025-12</div><div class="t">空窗后恢复高频（单月 144 条）。</div></div>
+    <div class="ev"><div class="d">2026-02-13</div><div class="t">推「网安系统」：小红书/快手/抖音/YY/B站/SOUL 账号 ID 反查绑定手机+实名。</div></div>
+    <div class="ev"><div class="d">2026-08</div><div class="t">婚恋生育记录查档广告（"怕接盘？查流产记录"）；"全网悬赏通缉令"；水沟谷园区老板人肉。</div></div>
+    <div class="ev mild"><div class="d">2026-11-23</div><div class="t">导出内末条消息：@dabilao 手机口广告仍在投放——频道仍活跃。</div></div>
+  </div></div>
+</section>
+
+<footer>
+  <div class="warn">⚠ 原始导出含大量未脱敏公民个人信息（约 100 手机号 / 173 身份证号），按敏感数据管控；本页所有引语已脱敏，IOC 已 defang，仅供监测封禁，勿访问。</div>
+  <p style="margin-top:12px">来源：用户提供的 Telegram 导出文件（S-001，接收 2026-12-04 11:47）。全部结论基于该单一来源；频道单方宣称（悬赏金额、园区内幕、查档能力）均未经独立核验。图谱共现边不构成关系证实。图片/视频未随导出提供，业务回单证据未覆盖。</p>
+  <p class="mono" style="margin-top:8px">DOSSIER TG-2029222675 · GENERATED 2026-12-04 · ANALYST: CTI-AGENT · 中间产物 work/sea_channel/</p>
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js"></script>
+<script>
+const DATA = {"graph":{"nodes":[{"name":"东南亚大事件","type":"channel","role":"主频道(曾名滴滴供需/迎客松供需)","count":1706,"first":"2024-05-03","last":"2026-11-23"},{"name":"@dddb","type":"account","role":"查档客服/商务","count":1013,"first":"2024-05-15","last":"2026-09-01"},{"name":"@dabilao","type":"account","role":"手机口广告主","count":96,"first":"2024-05-29","last":"2026-11-23"},{"name":"龍彦集团","type":"org","role":"手机口项目方","count":64,"first":"2024-05-29","last":"2024-12-10"},{"name":"亚太","type":"org","role":"缅甸水沟谷亚太(被曝光)","count":57,"first":"2024-07-05","last":"2026-08-31"},{"name":"南宫","type":"platform","role":"赌博平台NG28","count":50,"first":"2024-08-18","last":"2026-08-31"},{"name":"KK园区","type":"org","role":"妙瓦底园区","count":49,"first":"2024-07-29","last":"2026-08-24"},{"name":"@dclgx","type":"account","role":"主频道链接","count":31,"first":"2024-05-03","last":"2024-09-03"},{"name":"泰昌园区","type":"org","role":"缅甸园区(被曝光)","count":23,"first":"2024-09-07","last":"2026-03-10"},{"name":"陈志","type":"person","role":"太子集团头目(公开案件)","count":6,"first":"2024-09-07","last":"2026-02-15"},{"name":"@didishegong","type":"account","role":"查档子频道","count":5,"first":"2025-07-18","last":"2025-07-26"},{"name":"普塔道","type":"org","role":"缅北资金盘(被曝光)","count":4,"first":"2024-07-10","last":"2025-02-28"},{"name":"@hyylruoxi","type":"account","role":"广告客服","count":4,"first":"2024-11-11","last":"2024-12-12"},{"name":"hy889.net","type":"platform","role":"赌博平台","count":4,"first":"2024-11-11","last":"2024-12-12"},{"name":"太子集团","type":"org","role":"柬埔寨博彩/电诈集团(被曝光)","count":4,"first":"2025-07-07","last":"2026-02-15"},{"name":"@honglou7777","type":"account","role":"红楼系客服","count":3,"first":"2024-12-19","last":"2025-02-15"},{"name":"@honglou5555","type":"account","role":"红楼系客服","count":3,"first":"2024-12-19","last":"2025-02-15"},{"name":"@honglou3333","type":"account","role":"红楼系客服","count":3,"first":"2024-12-19","last":"2025-02-15"},{"name":"白所成","type":"person","role":"果敢家族头目(公开案件)","count":3,"first":"2025-01-22","last":"2025-07-13"},{"name":"曹强力","type":"person","role":"被起底人物","count":3,"first":"2025-01-22","last":"2025-07-13"},{"name":"卞洲洲","type":"person","role":"跑路老板(频道指控)","count":3,"first":"2025-02-24","last":"2025-02-28"},{"name":"三佛塔","type":"org","role":"泰缅边境园区(被曝光)","count":3,"first":"2026-08-14","last":"2026-11-21"},{"name":"@atmtudou","type":"account","role":"广告客服","count":2,"first":"2024-11-12","last":"2024-12-12"},{"name":"方箭斌","type":"person","role":"红通人员(频道指控)","count":2,"first":"2025-01-16","last":"2025-03-27"},{"name":"李曼","type":"person","role":"关联人(频道指控)","count":2,"first":"2025-01-16","last":"2025-03-27"},{"name":"洪光远","type":"person","role":"人贩(频道指控)","count":2,"first":"2026-01-03","last":"2026-01-03"},{"name":"张海成","type":"person","role":"人贩(频道指控)","count":2,"first":"2026-01-03","last":"2026-01-03"},{"name":"王双喜","type":"person","role":"盘总(频道指控)","count":2,"first":"2026-01-12","last":"2026-02-15"},{"name":"谢伟兴","type":"person","role":"园区老板(频道指控)","count":2,"first":"2026-03-10","last":"2026-08-31"},{"name":"@ChipMix4000","type":"account","role":"仿冒混币器客服(被曝光)","count":1,"first":"2024-07-09","last":"2024-07-09"},{"name":"chipmixer.hk","type":"platform","role":"仿冒混币器(被曝光)","count":1,"first":"2024-07-09","last":"2024-07-09"},{"name":"NG28","type":"platform","role":"赌博平台","count":1,"first":"2024-08-18","last":"2024-08-18"},{"name":"@yl3939vip","type":"account","role":"赌博客服","count":1,"first":"2024-11-12","last":"2024-11-12"},{"name":"@zs3939vip","type":"account","role":"赌博客服","count":1,"first":"2024-11-12","last":"2024-11-12"},{"name":"@offical3939vip","type":"account","role":"赌博客服","count":1,"first":"2024-11-12","last":"2024-11-12"},{"name":"34304.vip","type":"platform","role":"赌博平台","count":1,"first":"2024-11-12","last":"2024-11-12"},{"name":"新濠影汇","type":"org","role":"西港园区(被曝光)","count":1,"first":"2024-11-12","last":"2024-11-12"},{"name":"皇家利华","type":"org","role":"西港赌场/园区(被曝光)","count":1,"first":"2025-03-08","last":"2025-03-08"},{"name":"索卡利华","type":"org","role":"波哥山园区(被曝光)","count":1,"first":"2025-03-08","last":"2025-03-08"},{"name":"刘正祥","type":"person","role":"果敢四大家族(公开案件)","count":1,"first":"2025-03-08","last":"2025-03-08"},{"name":"刘积光","type":"person","role":"在逃人员(频道指控)","count":1,"first":"2025-03-08","last":"2025-03-08"},{"name":"吴艳兵","type":"person","role":"通缉对象(频道转述)","count":1,"first":"2025-03-08","last":"2025-03-08"},{"name":"张美玉","type":"person","role":"通缉对象(频道转述)","count":1,"first":"2025-03-08","last":"2025-03-08"},{"name":"创优集团","type":"org","role":"KK金州园区公司(被曝光)","count":1,"first":"2025-05-06","last":"2025-05-06"},{"name":"邱东","type":"person","role":"太子集团高层(频道指控)","count":1,"first":"2026-02-15","last":"2026-02-15"},{"name":"曾心如","type":"person","role":"女盘总(频道指控)","count":1,"first":"2026-08-14","last":"2026-08-14"},{"name":"李敢","type":"person","role":"悬赏通缉对象(频道宣称)","count":1,"first":"2026-08-27","last":"2026-08-27"},{"name":"财通金湾","type":"org","role":"柬埔寨园区(被曝光)","count":1,"first":"2026-10-25","last":"2026-10-25"}],"edges":[{"s":"东南亚大事件","t":"@dddb","w":1013},{"s":"东南亚大事件","t":"@dabilao","w":96},{"s":"@dabilao","t":"龍彦集团","w":64},{"s":"东南亚大事件","t":"龍彦集团","w":64},{"s":"东南亚大事件","t":"亚太","w":57},{"s":"东南亚大事件","t":"南宫","w":50},{"s":"东南亚大事件","t":"KK园区","w":49},{"s":"@dddb","t":"KK园区","w":40},{"s":"@dddb","t":"亚太","w":37},{"s":"@dddb","t":"南宫","w":37},{"s":"东南亚大事件","t":"@dclgx","w":31},{"s":"东南亚大事件","t":"泰昌园区","w":23},{"s":"@dddb","t":"泰昌园区","w":14},{"s":"东南亚大事件","t":"陈志","w":6},{"s":"@dddb","t":"陈志","w":5},{"s":"亚太","t":"泰昌园区","w":5},{"s":"东南亚大事件","t":"@didishegong","w":5},{"s":"@dddb","t":"太子集团","w":4},{"s":"KK园区","t":"方箭斌","w":4},{"s":"KK园区","t":"李曼","w":4},{"s":"@hyylruoxi","t":"hy889.net","w":4},{"s":"@hyylruoxi","t":"亚太","w":4},{"s":"hy889.net","t":"亚太","w":4},{"s":"东南亚大事件","t":"普塔道","w":4},{"s":"东南亚大事件","t":"@hyylruoxi","w":4},{"s":"东南亚大事件","t":"hy889.net","w":4},{"s":"东南亚大事件","t":"太子集团","w":4},{"s":"@dddb","t":"白所成","w":3},{"s":"@dddb","t":"曹强力","w":3},{"s":"@dddb","t":"普塔道","w":3},{"s":"@dddb","t":"卞洲洲","w":3},{"s":"@honglou5555","t":"@honglou7777","w":3},{"s":"@honglou3333","t":"@honglou7777","w":3},{"s":"@honglou3333","t":"@honglou5555","w":3},{"s":"曹强力","t":"白所成","w":3},{"s":"卞洲洲","t":"普塔道","w":3},{"s":"东南亚大事件","t":"@honglou7777","w":3},{"s":"东南亚大事件","t":"@honglou5555","w":3},{"s":"东南亚大事件","t":"@honglou3333","w":3},{"s":"东南亚大事件","t":"白所成","w":3},{"s":"东南亚大事件","t":"曹强力","w":3},{"s":"东南亚大事件","t":"卞洲洲","w":3},{"s":"东南亚大事件","t":"三佛塔","w":3},{"s":"@dddb","t":"方箭斌","w":2},{"s":"@dddb","t":"李曼","w":2},{"s":"@dddb","t":"洪光远","w":2},{"s":"@dddb","t":"张海成","w":2},{"s":"@dddb","t":"王双喜","w":2},{"s":"@dddb","t":"谢伟兴","w":2},{"s":"@dddb","t":"三佛塔","w":2},{"s":"亚太","t":"谢伟兴","w":2},{"s":"KK园区","t":"亚太","w":2},{"s":"KK园区","t":"泰昌园区","w":2},{"s":"南宫","t":"泰昌园区","w":2},{"s":"@atmtudou","t":"@hyylruoxi","w":2},{"s":"@atmtudou","t":"hy889.net","w":2},{"s":"@atmtudou","t":"亚太","w":2},{"s":"方箭斌","t":"李曼","w":2},{"s":"太子集团","t":"王双喜","w":2},{"s":"张海成","t":"洪光远","w":2}]},"profiles":[{"handle":"@dddb","count":1013,"first":"2024-05-15","last":"2026-09-01","months_active":23,"monthly":{"2024-05":11,"2024-06":13,"2024-07":22,"2024-08":19,"2024-09":8,"2024-10":6,"2024-11":53,"2024-12":128,"2025-01":53,"2025-02":30,"2025-03":109,"2025-04":76,"2025-05":113,"2025-06":88,"2025-07":86,"2025-08":7,"2025-10":9,"2025-12":68,"2026-01":15,"2026-02":24,"2026-03":7,"2026-08":62,"2026-09":6},"cats":[["曝光/投稿",938],["查档/开盒",768],["悬赏/暴力",744],["园区/人贩",574],["赌博/资金盘",296],["手机口/电诈",55]],"quote":"#全网曝光  #网友投稿   #蔡艺锋  #王笑笑\n\n图上这几个人是一个诈骗团伙，还有两男一女没有图片资料，目前已知在柬埔寨某地躲起来，不清楚是做超市还是烧烤，图上女的有狐臭，男的死胖子有脚臭。他们很能吹牛逼，会说的自己多么无辜，多么悲惨，会把自己说成是受害者。请不要相信他们，死胖子有个所谓的弟弟戴眼镜，还有个会做饭的河南人同伙，我没照片。\n\n总共诈骗金额200万人民币\n我已经提刀去他老家，只有他老奶奶在家，又不能打，\n老蔡你知道我是谁","quote_date":"2025-02-12"},{"handle":"@dabilao","count":96,"first":"2024-05-29","last":"2026-11-23","months_active":14,"monthly":{"2024-05":6,"2024-06":30,"2024-07":15,"2024-08":8,"2024-09":3,"2024-11":1,"2024-12":2,"2025-02":2,"2025-03":1,"2025-04":1,"2025-12":1,"2026-09":3,"2026-10":9,"2026-11":14},"cats":[["手机口/电诈",64],["曝光/投稿",32],["查档/开盒",31],["悬赏/暴力",28],["园区/人贩",13],["赌博/资金盘",4]],"quote":"项目名称：【龍彦集团】\n手机口📱项目全开\n项目介绍：不限制地区 80u-85u  \n人民币560-600 一小时\n满半小时都可以结账  低风险白料 \n不按头 出鱼机率小\n价格：80u-85u\n支持夜跑上课 发资料秒安排\n上课时间：早9晚9 12小时不停歇\n没有那么高的跑路价\n能给你的只有稳定结账\n上课公群：https://t.me/+GeJP9I93ums3YzA0\n公群老板：@dabilao\n没有实力谁天天花钱打广告\n————————","quote_date":"2024-06-18"},{"handle":"@dclgx","count":31,"first":"2024-05-03","last":"2024-09-03","months_active":5,"monthly":{"2024-05":24,"2024-06":2,"2024-07":1,"2024-08":3,"2024-09":1},"cats":[["悬赏/暴力",19],["曝光/投稿",15],["赌博/资金盘",11],["查档/开盒",6],["园区/人贩",1]],"quote":"#山东青岛路虎女打人事件 @dclgx\n#王慧个人信息已出 #滴滴供需\n#个人户籍 #婚姻记录 #车辆信息\n姓名：王慧\n证件：370212********1225\n地址：山东省青岛市崂山区王家麦岛村51号\n手机1:186****6934 山东青岛联通\n手机2:135****8253 山东青岛移动\n手机3:132****8585 山东青岛联通\n------------------------------------\n以上皆是应粉丝要求 每","quote_date":"2024-09-03"},{"handle":"@didishegong","count":5,"first":"2025-07-18","last":"2025-07-26","months_active":1,"monthly":{"2025-07":5},"cats":[["查档/开盒",5],["悬赏/暴力",1],["曝光/投稿",1]],"quote":"#滴滴社工官方频道 查档不知道提供什么的 不知道查询内容的 可以进频道看一下自己需要的 频道内众多查档业务样品参考资料内容供选择参考 快捷搜索🔍可进入频道后 搜索栏🔍输入相应关键词 如：#个户 #号+业务名称 即可快速看到相应业务内容及参考资料 📃\n\n点击下方⬇️蓝色字体链接🔗加入\n\n🔔认准滴滴社工官方频道\n🔗 https://t.me/didishegong\n查档频道：@didishegong","quote_date":"2025-07-22"},{"handle":"@yl3939vip","count":1,"first":"2024-11-12","last":"2024-11-12","months_active":1,"monthly":{"2024-11":1},"cats":[["赌博/资金盘",1]],"quote":"亚洲最强😗🤩🥸😔😕🤮🥳😭\n携手🫠😔强强联运 线上娱乐平台\n😀😀 😀😀 😀😀 😀😀 😀😀\n\n🤣官方网址:  34304.vip\n😺全网福利天花板 累计签到🤥天领取😺😺😶👿\n🥴首存😇😗😗+送🙃🙃🙃🙃\n😽累计存款送😂🤣\n🤑累计打码送😂🤣\n😷爆奖加赠送😂🤣\n😶全名分享送😂🤣\n😯每日盈亏大赠送\n🫠即玩即返水 🧐😟😊🤨\n🫢支持🧐😛😕😊😟\n🥹官方客服:  @yl3939vip\n🤣注册网址:   34304.vip\n\n🔒🔒🔒🔒 💎💎💎💎 🎈🎈🎈🎈\n\n😁","quote_date":"2024-11-12"},{"handle":"@honglou7777","count":3,"first":"2024-12-19","last":"2025-02-15","months_active":2,"monthly":{"2024-12":2,"2025-02":1},"cats":[["赌博/资金盘",3],["查档/开盒",1],["悬赏/暴力",1],["曝光/投稿",1]],"quote":"#付费广告🪧\n包养妹子🏆学生处女🌸全国直飞\n全程支持USDT  微信 支付宝\n汇旺公群（6699，9736）\n主营：包养学生妹妹，应届毕业生，20岁以下精品处女，30岁少妇人妻等！\n\n👉👉👉选妃频道\n👉👉👉V I P频道\n👉👉👉开车交流群\n\n选中后担保专群上压介绍费，妹子到达后满意下发，妹妹费用老板自行支付！\n\n红楼集团，汇旺公群已上压，满意放心！\n\n点击城市快速关联:\n北京 上海 天津 重庆 河北 山西\n辽宁 吉林 江苏 浙江 安徽 ","quote_date":"2024-12-19"}],"words":[{"name":"曝光","value":1749},{"name":"园区","value":1181},{"name":"频道","value":1153},{"name":"爆料","value":1145},{"name":"悬赏","value":935},{"name":"吃瓜","value":918},{"name":"订阅","value":901},{"name":"诈骗","value":883},{"name":"开户","value":869},{"name":"柬埔寨","value":783},{"name":"老板","value":580},{"name":"赌","value":413},{"name":"缅甸","value":392},{"name":"兄弟","value":390},{"name":"投稿","value":378},{"name":"查档","value":308},{"name":"电诈","value":284},{"name":"泰国","value":281},{"name":"跑路","value":279},{"name":"西港","value":262},{"name":"妙瓦","value":234},{"name":"妙瓦底","value":218},{"name":"赔付","value":196},{"name":"上课","value":181},{"name":"盘总","value":177},{"name":"担保","value":172},{"name":"金边","value":159},{"name":"绑架","value":150},{"name":"户籍","value":136},{"name":"手机号","value":133},{"name":"飞机","value":133},{"name":"护照","value":128},{"name":"接单","value":121},{"name":"偷渡","value":119},{"name":"通缉","value":111},{"name":"行动","value":107},{"name":"在线接单","value":107},{"name":"亚太","value":104},{"name":"菲律宾","value":91},{"name":"南宫","value":90},{"name":"资金盘","value":88},{"name":"骗子","value":86},{"name":"老街","value":86},{"name":"洗钱","value":85},{"name":"贩卖人口","value":85},{"name":"实名","value":81},{"name":"付费广告","value":81},{"name":"精聊","value":81},{"name":"群友","value":74},{"name":"拜师","value":74},{"name":"失联","value":73},{"name":"狗推","value":71},{"name":"手机口","value":65},{"name":"白料","value":64},{"name":"出鱼","value":64},{"name":"杀猪","value":63},{"name":"海外","value":62},{"name":"果敢","value":62},{"name":"抖音","value":60},{"name":"定位","value":57},{"name":"银行卡","value":54},{"name":"寻人","value":54},{"name":"波贝","value":54},{"name":"幕后","value":51},{"name":"杀猪盘","value":50},{"name":"客服","value":49},{"name":"反诈","value":49},{"name":"滴滴供需","value":46},{"name":"流水","value":44},{"name":"猪仔","value":43},{"name":"聊天记录","value":40},{"name":"KK园区","value":39},{"name":"汇旺","value":37},{"name":"个户","value":35},{"name":"波哥山","value":32},{"name":"波哥","value":32},{"name":"网红","value":31},{"name":"快手","value":30},{"name":"敲键盘","value":30},{"name":"上押","value":28},{"name":"警察局","value":28},{"name":"USDT","value":27},{"name":"正义","value":25},{"name":"婚姻","value":24},{"name":"机票","value":23},{"name":"博彩","value":23},{"name":"水沟谷","value":22},{"name":"灰产","value":21},{"name":"红通","value":21},{"name":"移民局","value":21}],"top_tags":[["网友投稿",231],["网友曝光",113],["曝光",102],["查档开户",66],["业务收费价格",55],["网友爆料",51],["柬埔寨",32],["西港",27],["寻人启事",21],["骗子",21],["悬赏",20],["开户",18],["吃瓜",15],["付费广告",15],["金边",14],["跑路",13],["刀仔",13],["在线接单",12],["诈骗",12],["妙瓦底",12],["聊天记录",11],["滴滴供需",11],["网传",11],["缅甸",11],["贩卖人口",11]],"trend":{"months":["2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-10","2025-12","2026-01","2026-02","2026-03","2026-08","2026-09","2026-10","2026-11"],"total":[127,168,102,79,54,119,110,139,53,32,111,77,115,96,97,7,9,69,15,24,7,64,9,9,14],"cats":{"查档/开盒":[17,31,31,28,11,16,19,22,11,23,107,77,111,85,88,4,1,69,15,24,7,61,9,9,14],"悬赏/暴力":[26,12,4,9,6,21,12,120,50,31,110,77,113,81,83,7,9,7,2,1,7,37,3,9,14],"曝光/投稿":[70,68,28,33,33,73,84,120,50,32,110,77,113,88,85,7,9,69,15,24,7,62,9,9,14],"园区/人贩":[4,29,25,22,24,83,80,97,34,21,79,45,45,41,54,5,7,43,9,12,6,27,6,4,8],"赌博/资金盘":[12,16,10,16,16,35,69,66,18,10,33,21,19,22,10,1,0,20,5,6,0,15,2,1,3],"手机口/电诈":[9,34,15,10,5,9,10,6,2,1,11,7,10,2,2,0,0,4,1,1,1,2,2,0,0]}},"geo":[["柬埔寨",374],["缅甸",213],["西港",147],["泰国",143],["妙瓦底",134],["金边",106],["越南",62],["老挝",60],["菲律宾",54],["波贝",34],["迪拜",33],["马来西亚",29],["果敢",25],["波哥山",10],["水沟谷",8]]};
+const C = {red:'#ff4d4d',amber:'#ffb224',teal:'#2dd4bf',blue:'#6ea8fe',violet:'#b58cff',dim:'#7e8a9a',line:'#222b38',ink:'#d9e0ea',bg:'#0a0d12'};
+const MONO = "'IBM Plex Mono',monospace";
+function mk(id){const el=document.getElementById(id);if(!window.echarts){el.innerHTML='<p style="color:#7e8a9a;padding:20px">图表库加载失败（CDN 不可达）</p>';return null}return echarts.init(el,null,{renderer:'canvas'})}
+const base = {textStyle:{fontFamily:"'Noto Sans SC',sans-serif",color:C.ink},tooltip:{backgroundColor:'#141a24',borderColor:C.line,textStyle:{color:C.ink,fontSize:12}}};
+
+// 01 趋势
+(function(){
+const ch=mk('trend');if(!ch)return;
+const t=DATA.trend;const colors={'曝光/投稿':C.blue,'查档/开盒':C.red,'悬赏/暴力':C.amber,'园区/人贩':C.teal,'赌博/资金盘':C.violet,'手机口/电诈':'#ff8a5c'};
+const series=Object.keys(t.cats).map(k=>({name:k,type:'line',stack:'a',areaStyle:{opacity:.55},lineStyle:{width:1},symbol:'none',emphasis:{focus:'series'},itemStyle:{color:colors[k]},data:t.cats[k]}));
+ch.setOption({...base,legend:{textStyle:{color:C.dim,fontSize:11},top:0,itemWidth:14},grid:{left:44,right:16,top:36,bottom:46},
+xAxis:{type:'category',data:t.months,axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.dim,fontFamily:MONO,fontSize:10,rotate:45}},
+yAxis:{type:'value',splitLine:{lineStyle:{color:C.line}},axisLabel:{color:C.dim,fontFamily:MONO}},
+dataZoom:[{type:'inside'},{type:'slider',height:14,bottom:6,borderColor:C.line,backgroundColor:'#10141c',fillerColor:'rgba(255,77,77,.15)',handleStyle:{color:C.red},textStyle:{color:C.dim,fontSize:10}}],
+series});
+})();
+
+// 02 词云
+(function(){
+const ch=mk('cloud');if(!ch)return;
+const pal=[C.red,C.amber,C.teal,C.blue,C.violet,'#ff8a5c','#8fd3ff'];
+ch.setOption({...base,series:[{type:'wordCloud',shape:'circle',left:'center',top:'center',width:'94%',height:'94%',sizeRange:[13,58],rotationRange:[0,0],gridSize:7,
+textStyle:{fontFamily:"'Noto Sans SC',sans-serif",fontWeight:700,color:()=>pal[Math.floor(Math.random()*pal.length)]},
+emphasis:{textStyle:{color:'#fff'}},data:DATA.words}]});
+})();
+
+// 02 标签
+(function(){
+const ch=mk('tags');if(!ch)return;
+const d=DATA.top_tags.slice(0,15).reverse();
+ch.setOption({...base,grid:{left:110,right:40,top:10,bottom:24},
+xAxis:{type:'value',splitLine:{lineStyle:{color:C.line}},axisLabel:{color:C.dim,fontFamily:MONO}},
+yAxis:{type:'category',data:d.map(x=>'#'+x[0]),axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.ink,fontSize:11}},
+series:[{type:'bar',data:d.map(x=>x[1]),barWidth:12,itemStyle:{color:C.amber},label:{show:true,position:'right',color:C.dim,fontFamily:MONO,fontSize:10}}]});
+})();
+
+// 03 关系图谱
+(function(){
+const ch=mk('graph');if(!ch)return;
+const typeColor={channel:C.red,account:C.amber,org:C.teal,platform:C.violet,person:C.blue};
+const typeName={channel:'频道本体',account:'运营/客服账号',org:'组织/园区',platform:'平台/站点',person:'被指控人物'};
+const cats=Object.keys(typeColor).map(k=>({name:typeName[k],itemStyle:{color:typeColor[k]}}));
+const nodes=DATA.graph.nodes.map(n=>({name:n.name,value:n.count,category:Object.keys(typeColor).indexOf(n.type),
+symbolSize:Math.max(12,Math.min(64,8+Math.sqrt(n.count)*2.6)),
+itemStyle:{color:typeColor[n.type],borderColor:'#0a0d12',borderWidth:1},
+label:{show:n.count>=5||n.type==='channel',color:C.ink,fontSize:n.type==='channel'?14:11,fontFamily:n.type==='account'?MONO:"'Noto Sans SC',sans-serif"},
+meta:n}));
+const links=DATA.graph.edges.map(e=>({source:e.s,target:e.t,value:e.w,lineStyle:{width:Math.max(.6,Math.min(5,Math.log2(e.w+1)*.9)),color:'#3a4657',opacity:.6,curveness:.12}}));
+ch.setOption({...base,tooltip:{...base.tooltip,formatter:p=>{if(p.dataType==='edge')return p.data.source+' ↔ '+p.data.target+'<br/>共现 '+p.data.value+' 次';const m=p.data.meta;return '<b style="font-family:'+MONO+'">'+m.name+'</b><br/>'+typeName[m.type]+' · '+m.role+'<br/>出镜 '+m.count+' 条<br/>'+m.first+' → '+m.last}},
+legend:{show:false},
+series:[{type:'graph',layout:'force',data:nodes,links:links,categories:cats,roam:true,draggable:true,
+force:{repulsion:220,edgeLength:[40,150],gravity:.12,friction:.2},
+emphasis:{focus:'adjacency',lineStyle:{color:C.red,opacity:.9}},
+lineStyle:{color:'#3a4657'},edgeSymbol:['none','none']}]});
+})();
+
+// 04 账号画像
+(function(){
+const roles={'@dddb':['查档客服 / 商务中枢','<b>核心变现账号。</b>覆盖曝光、查档、悬赏全业务线，28 个月持续在线；价目表、拜师、投稿商务均指向此号。'],
+'@dabilao':['手机口项目广告主','<b>电诈话务中转招募。</b>【龍彦集团】80-85U/半小时，"低风险白料、支持夜跑上课"，96 条付费广告贯穿全周期，是频道最稳定的广告金主。'],
+'@dclgx':['主频道早期身份','频道主链接 t[.]me/dclgx 的用户名。早期（2024-05~09）以"悬赏曝光频道"自称，后期链接仍指向它但文案改用 @dddb 承接业务。'],
+'@didishegong':['查档样品子频道','「滴滴社工官方频道」，2025-07 上线，用 #个户 等标签做业务样品检索库——查档业务产品化的标志。'],
+'@yl3939vip':['赌博平台客服','34304[.]vip 平台客服（同系还有 @zs3939vip / @offical3939vip），广告宣称"可匿名开线，佣金 USDT 结算"。'],
+'@honglou7777':['红楼系广告客服','与 @honglou5555 / @honglou3333 成组出现，低频投放，赌博/灰产导流。']};
+const box=document.getElementById('profiles');
+DATA.profiles.forEach(p=>{
+const r=roles[p.handle]||['关联账号',''];
+const mv=Object.values(p.monthly);const mx=Math.max(...mv);
+const spark=mv.map(v=>'<i style="height:'+Math.max(8,v/mx*100)+'%"></i>').join('');
+const chips=p.cats.slice(0,4).map(c=>'<span class="chip">'+c[0]+' <b>'+c[1]+'</b></span>').join('');
+const el=document.createElement('div');el.className='pcard';
+el.innerHTML='<div class="head"><span class="h">'+p.handle+'</span><span class="role">'+r[0]+'</span></div>'
++'<div class="nums"><span><b>'+p.count+'</b>出镜消息</span><span><b>'+p.months_active+'</b>活跃月份</span><span><b>'+p.first+'</b>首次</span><span><b>'+p.last+'</b>末次</span></div>'
++'<div class="spark">'+spark+'</div><div class="chips">'+chips+'</div>'
++'<div class="quote"><span class="qd">样本引语 · '+p.quote_date+' · 已脱敏</span>'+p.quote.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>'
++'<div class="verdict">'+r[1]+'</div>';
+box.appendChild(el);
+});
+})();
+
+// 05 地理
+(function(){
+const ch=mk('geo');if(!ch)return;
+const d=DATA.geo.slice(0,12).reverse();
+ch.setOption({...base,grid:{left:80,right:50,top:10,bottom:24},
+xAxis:{type:'value',splitLine:{lineStyle:{color:C.line}},axisLabel:{color:C.dim,fontFamily:MONO}},
+yAxis:{type:'category',data:d.map(x=>x[0]),axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.ink,fontSize:12}},
+series:[{type:'bar',data:d.map((x,i)=>({value:x[1],itemStyle:{color:i>=d.length-3?C.red:(i>=d.length-6?C.amber:C.teal)}})),barWidth:14,label:{show:true,position:'right',color:C.dim,fontFamily:MONO,fontSize:10}}]});
+})();
+
+window.addEventListener('resize',()=>{document.querySelectorAll('.chart').forEach(el=>{const c=echarts.getInstanceByDom(el);if(c)c.resize()})});
+</script>
+</body>
+</html>
