@@ -1,0 +1,1310 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朝鲜情报与国家秘密活动卷宗</title>
+<style>
+:root{
+  --paper:#f1e8d4; --paper2:#e9dcc2; --card:#f6efdd; --ink:#2b241a; --ink2:#5c5240;
+  --line:#c9b98f; --line2:#b3a075; --seal:#a83a2a; --seal2:#8c2f22; --sea:#31556b;
+  --sea2:#22404f; --gold:#9a7b3f; --ok:#4a6741; --warn:#a83a2a;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(1200px 500px at 85% -5%, rgba(154,123,63,.10), transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, rgba(49,85,107,.06), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(90,75,45,.028) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(90,75,45,.02) 0 1px, transparent 1px 4px),
+    var(--paper);
+  color:var(--ink);
+  font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  font-size:15.5px; line-height:1.78;
+}
+.wrap{max-width:1180px; margin:0 auto; padding:0 26px 90px;}
+/* ---------- nav ---------- */
+nav{position:sticky; top:0; z-index:50; background:rgba(241,232,212,.94); backdrop-filter:blur(3px);
+  border-bottom:2px solid var(--ink); box-shadow:0 2px 0 rgba(43,36,26,.12);}
+nav .in{max-width:1180px; margin:0 auto; padding:9px 26px; display:flex; gap:4px; flex-wrap:wrap; align-items:center;}
+nav .brand{font-weight:700; letter-spacing:.14em; margin-right:12px; color:var(--seal); font-size:14px; white-space:nowrap;}
+nav a{color:var(--ink2); text-decoration:none; font-size:13px; padding:3px 9px; border:1px solid transparent; letter-spacing:.06em; white-space:nowrap;}
+nav a:hover{border-color:var(--line2); color:var(--seal); background:var(--card);}
+/* ---------- cover ---------- */
+.cover{position:relative; border:2px solid var(--ink); margin:34px 0 0; background:var(--card);
+  box-shadow:6px 6px 0 rgba(43,36,26,.14); padding:46px 44px 38px;}
+.cover:before{content:""; position:absolute; inset:7px; border:1px solid var(--line2); pointer-events:none;}
+.kicker{letter-spacing:.42em; font-size:12.5px; color:var(--seal); font-weight:700; margin-bottom:16px;}
+h1{font-size:40px; line-height:1.32; letter-spacing:.045em; font-weight:900; max-width:760px;}
+h1 .thin{font-weight:400; color:var(--ink2);}
+.subtitle{margin-top:14px; font-size:16px; color:var(--ink2); max-width:720px;}
+.meta{display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:0; margin-top:30px; border-top:1px solid var(--line2);}
+.meta div{padding:12px 14px 10px; border-right:1px dashed var(--line); border-bottom:1px dashed var(--line);}
+.meta b{display:block; font-size:11.5px; letter-spacing:.2em; color:var(--ink2); font-weight:400; margin-bottom:3px;}
+.meta span{font-size:15px; font-weight:700;}
+.stamp{position:absolute; right:38px; top:34px; width:128px; height:128px; border:3.5px double var(--seal); border-radius:50%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  color:var(--seal); transform:rotate(9deg); opacity:.88; text-align:center;
+  font-family:"STKaiti","KaiTi","Songti SC",serif; box-shadow:inset 0 0 0 1.5px rgba(168,58,42,.35);}
+.stamp .s1{font-size:16.5px; font-weight:700; letter-spacing:.18em;}
+.stamp .s2{font-size:11px; letter-spacing:.1em;}
+.stamp .s3{font-size:10.5px; letter-spacing:.22em; border-top:1px solid var(--seal); padding-top:2px; margin-top:2px;}
+.stamp2{position:absolute; right:150px; top:150px; transform:rotate(-7deg); border:2px solid var(--sea); color:var(--sea);
+  padding:5px 12px; font-size:12px; letter-spacing:.24em; opacity:.8; font-family:"STKaiti","KaiTi",serif;}
+/* ---------- sections ---------- */
+section{margin-top:56px;}
+.sec-head{display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:9px; margin-bottom:22px;}
+.sec-no{font-size:12px; letter-spacing:.24em; color:var(--paper); background:var(--ink); padding:3px 10px 2px; font-weight:700; white-space:nowrap;}
+.sec-head h2{font-size:25px; letter-spacing:.09em; font-weight:900;}
+.sec-head .en{margin-left:auto; font-size:11.5px; letter-spacing:.2em; color:var(--ink2); text-transform:uppercase; white-space:nowrap;}
+p.lead{max-width:900px; margin-bottom:14px;}
+.note{font-size:13px; color:var(--ink2);}
+/* stat cards */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:20px 0 26px;}
+.stat{background:var(--card); border:1.5px solid var(--ink); padding:16px 16px 13px; box-shadow:3px 3px 0 rgba(43,36,26,.12); position:relative;}
+.stat .v{font-size:33px; font-weight:900; line-height:1.1; letter-spacing:.02em;}
+.stat .v.red{color:var(--seal);} .stat .v.sea{color:var(--sea);} .stat .v.gold{color:var(--gold);}
+.stat .k{font-size:12px; letter-spacing:.16em; color:var(--ink2); margin-top:5px;}
+.stat .d{font-size:11.5px; color:var(--ink2); margin-top:3px; line-height:1.5;}
+/* findings */
+.findings{counter-reset:f; display:grid; gap:12px; max-width:960px;}
+.finding{background:var(--card); border:1px solid var(--line2); border-left:4px solid var(--seal); padding:13px 18px 12px 52px; position:relative;}
+.finding:before{counter-increment:f; content:counter(f,decimal-leading-zero); position:absolute; left:14px; top:12px;
+  font-size:19px; font-weight:900; color:var(--seal); font-family:Georgia,serif;}
+.finding b{font-size:15.5px;}
+.finding p{font-size:14px; color:var(--ink2); margin-top:2px;}
+/* method */
+.cols2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+@media(max-width:900px){.cols2{grid-template-columns:1fr;}}
+.panel{background:var(--card); border:1.5px solid var(--ink); padding:20px 22px; box-shadow:3px 3px 0 rgba(43,36,26,.1);}
+.panel h3{font-size:16.5px; letter-spacing:.1em; margin-bottom:10px; border-bottom:1px dashed var(--line2); padding-bottom:7px;}
+.panel ul{list-style:none;}
+.panel li{padding:6px 0 6px 20px; position:relative; font-size:14px; border-bottom:1px dotted var(--line);}
+.panel li:last-child{border-bottom:none;}
+.panel li:before{content:"▸"; position:absolute; left:2px; color:var(--seal);}
+.badge{display:inline-block; width:20px; height:20px; line-height:18px; text-align:center; border-radius:50%; font-size:12px; vertical-align:-3px; margin-right:5px;}
+.badge.doc{border:1.8px solid var(--ok); color:var(--ok);}
+.badge.alg{border:1.8px solid var(--warn); color:var(--warn); background:linear-gradient(90deg, transparent 50%, rgba(168,58,42,.16) 50%);}
+.caveat{margin-top:18px; border:1.5px dashed var(--seal); background:rgba(168,58,42,.05); padding:15px 20px; font-size:14px;}
+.caveat b{color:var(--seal); letter-spacing:.1em;}
+/* iceberg */
+.ice-wrap{background:var(--card); border:1.5px solid var(--ink); box-shadow:4px 4px 0 rgba(43,36,26,.12); padding:22px 18px 12px; overflow-x:auto;}
+.ice-cap{font-size:13px; color:var(--ink2); padding:8px 8px 4px; max-width:900px;}
+svg text{font-family:"Songti SC","STSong","SimSun",serif;}
+/* level bars */
+.lbar{display:inline-flex; height:11px; width:150px; border:1px solid var(--ink); vertical-align:middle; background:var(--paper2);}
+.lbar i{display:block; height:100%;}
+.lbar .d{background:var(--ok);} .lbar .a{background:repeating-linear-gradient(45deg,var(--seal) 0 3px,#c96a5a 3px 6px);}
+/* themes table */
+table{width:100%; border-collapse:collapse; background:var(--card); border:1.5px solid var(--ink); font-size:13.5px;}
+th{background:var(--ink); color:var(--paper); font-weight:700; letter-spacing:.12em; padding:8px 10px; text-align:left; font-size:12.5px;}
+td{padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+tr:nth-child(even) td{background:rgba(201,185,143,.13);}
+td.num{font-family:Georgia,serif; font-weight:700; white-space:nowrap;}
+.chips{display:flex; flex-wrap:wrap; gap:4px;}
+.chip{font-size:11px; border:1px solid var(--line2); padding:0 6px; color:var(--ink2); background:var(--paper); white-space:nowrap;}
+/* level dossier */
+.level{margin-top:44px; border:1.5px solid var(--ink); background:var(--paper2); box-shadow:4px 4px 0 rgba(43,36,26,.12);}
+.level-head{display:flex; align-items:center; gap:16px; padding:16px 22px; border-bottom:1.5px solid var(--ink); background:var(--card); flex-wrap:wrap;}
+.lv-roman{font-family:Georgia,"Times New Roman",serif; font-size:34px; font-weight:900; color:var(--seal); min-width:64px; text-align:center;
+  border:2px solid var(--seal); padding:2px 8px; line-height:1.25; background:var(--paper);}
+.lv-tt h3{font-size:21px; letter-spacing:.12em; font-weight:900;}
+.lv-tt .en{font-size:11.5px; letter-spacing:.22em; color:var(--ink2); text-transform:uppercase;}
+.lv-stat{margin-left:auto; text-align:right; font-size:12.5px; color:var(--ink2);}
+.lv-stat b{font-size:16px; color:var(--ink);}
+.lv-intro{padding:13px 22px; font-size:14px; color:var(--ink2); border-bottom:1px dashed var(--line2); background:rgba(246,239,221,.6);}
+.cards{display:grid; grid-template-columns:1fr 1fr; gap:0;}
+@media(max-width:980px){.cards{grid-template-columns:1fr;}}
+.rc{padding:15px 20px 13px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); background:var(--card); position:relative;}
+.rc:nth-child(2n){border-right:none;}
+@media(max-width:980px){.rc{border-right:none;}}
+.rc-top{display:flex; align-items:center; gap:9px; margin-bottom:6px;}
+.rc-id{font-family:Georgia,serif; font-size:12px; font-weight:700; color:var(--paper); background:var(--ink2); padding:1px 7px; letter-spacing:.08em;}
+.rc-id.deep{background:var(--sea2);}
+.rc-badge{font-size:12px; font-weight:700; letter-spacing:.05em; white-space:nowrap;}
+.rc-badge.doc{color:var(--ok);} .rc-badge.alg{color:var(--seal);}
+.rc-badge.mix{color:var(--gold);}
+.rc-src{margin-left:auto; font-size:11px; color:var(--ink2); white-space:nowrap;}
+.rc h4{font-size:16px; font-weight:900; letter-spacing:.03em; line-height:1.45;}
+.rc .en-t{font-size:11.5px; color:var(--ink2); letter-spacing:.02em; margin:1px 0 6px; font-style:italic;}
+.rc p{font-size:13.5px; line-height:1.72;}
+.rc .lim{font-size:12.3px; color:var(--ink2); margin-top:6px; padding-top:5px; border-top:1px dotted var(--line);}
+.rc .lim:before{content:"限定 ▸ "; color:var(--seal); font-weight:700;}
+.rc .tag{display:inline-block; font-size:11px; border:1px solid var(--gold); color:var(--gold); padding:0 6px; margin-left:6px; vertical-align:1px; white-space:nowrap;}
+.rc .mixnote{font-size:12px; color:var(--gold); margin-top:5px;}
+.rc .mixnote:before{content:"分项 ▸ "; font-weight:700;}
+/* contrast */
+.contrast td:nth-child(2){color:var(--ink2);}
+.contrast td:nth-child(3){color:var(--seal2);}
+/* domains */
+.dom-row{display:grid; grid-template-columns:230px 1fr 44px; gap:10px; align-items:center; padding:4px 0; font-size:13px;}
+.dom-row .dn{font-family:Menlo,Consolas,monospace; font-size:12px; color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.dom-bar{height:14px; border:1px solid var(--ink); background:var(--paper2);}
+.dom-bar i{display:block; height:100%; background:repeating-linear-gradient(45deg,var(--sea) 0 4px,#4a7590 4px 8px);}
+.dom-row .dc{font-family:Georgia,serif; font-weight:700; text-align:right;}
+.catgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:16px;}
+.catbox{border:1px solid var(--line2); background:var(--card); padding:10px 12px;}
+.catbox .cv{font-size:22px; font-weight:900; color:var(--sea2); font-family:Georgia,serif;}
+.catbox .ck{font-size:12px; color:var(--ink2); letter-spacing:.08em;}
+/* warnings */
+.warns{counter-reset:w; display:grid; gap:10px; max-width:960px;}
+.warn{background:rgba(168,58,42,.045); border:1px solid var(--line2); border-left:4px solid var(--seal); padding:11px 16px 10px 50px; position:relative; font-size:14px;}
+.warn:before{counter-increment:w; content:"W" counter(w); position:absolute; left:12px; top:11px; font-weight:900; color:var(--seal); font-family:Georgia,serif; font-size:14px;}
+footer{margin-top:64px; border-top:2px solid var(--ink); padding-top:18px; font-size:12.5px; color:var(--ink2); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+footer .fs{font-family:"STKaiti","KaiTi",serif; letter-spacing:.2em; color:var(--seal);}
+a{color:var(--sea2);}
+.small{font-size:12.5px; color:var(--ink2);}
+@media(max-width:760px){
+  h1{font-size:29px;} .stamp{width:96px;height:96px;right:18px;top:18px;} .stamp .s1{font-size:13px;}
+  .stamp2{display:none;} .cover{padding:30px 22px;} .sec-head .en{display:none;}
+  .dom-row{grid-template-columns:150px 1fr 36px;}
+}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJHZH273HM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TJHZH273HM');
+</script>
+</head><body>
+<nav><div class="in"><span class="brand">冰山卷宗 · NK-113</span>
+<a href="#sum">摘要</a>
+<a href="#method">方法论</a>
+<a href="#ice">冰山全景</a>
+<a href="#theme">主题横切</a>
+<a href="#dossier">七层档案</a>
+<a href="#rev">修订审计</a>
+<a href="#gap">标题与证据</a>
+<a href="#src">来源生态</a>
+<a href="#warn">阅读警示</a>
+</div></nav><div class="wrap">
+<div class="cover">
+<div class="stamp"><span class="s1">公开源汇编</span><span class="s2">证据分级 · 非密件</span><span class="s3">二次摘要</span></div>
+<div class="stamp2">未独立复核</div>
+<div class="kicker">DOCUMENTARY REFERENCE DOSSIER · 文献参考卷宗</div>
+<h1>朝鲜情报与国家秘密活动<br>「冰山」<span class="thin">113档案全景</span></h1>
+<p class="subtitle">基于 @Yussoonn_ 编著《The North Korean Intelligence &amp; State Secrets Iceberg — Companion Bibliography &amp; Documentary Sources》的结构化摘要与可视化。</p>
+<div class="meta">
+<div><b>源文档</b><span>Iceberg_Bibliography_113.pdf</span></div>
+<div><b>编著</b><span>@Yussoonn_ </span></div>
+<div><b>研究截止</b><span>2026-12-20</span></div>
+<div><b>记录 / 层级</b><span>113条 / 7层</span></div>
+<div><b>证据分级</b><span>可信 ● 71 · 存疑 ◐ 42</span></div>
+</div></div>
+<section id="sum"><div class="sec-head"><span class="sec-no">SEC.01</span><h2>摘要 · 核心数字与判断</h2><span class="en">Executive Summary</span></div>
+<div class="stats">
+<div class="stat"><div class="v ">113</div><div class="k">档案记录</div><div class="d">七层冰山全部条目，编号001–113</div></div>
+<div class="stat"><div class="v ">71</div><div class="k">● 有据/强归因</div><div class="d">占 62.8%，司法·制裁·官方承认支撑</div></div>
+<div class="stat"><div class="v red">42</div><div class="k">◐ 指控/存疑/未决</div><div class="d">占 37.2%，证言·线索·匿名源为主</div></div>
+<div class="stat"><div class="v sea">384</div><div class="k">来源URL</div><div class="d">正文引用链接（含重复），151个编号来源条目</div></div>
+<div class="stat"><div class="v sea">130</div><div class="k">引用域名</div><div class="d">跨联合国·政府·司法·NGO·学术·媒体</div></div>
+<div class="stat"><div class="v gold">9</div><div class="k">分级修订</div><div class="d">3项升级 · 6项降级（含建议）</div></div>
+</div>
+<p class="lead">这不是一份「揭秘情报」，而是一份<b>书目汇编</b>：它为网络上流传的「朝鲜国家秘密冰山图」的113个条目逐一建立可追溯的文献基础，区分已确立史实与情报评估/指控，并公开自己的分级修订。文档明言：本汇编「不构成对历史主张、来源链接或档案标识符的新认证」。以下判断为本卷宗编者的评估（Assessment），非原文结论：</p>
+<div class="findings">
+<div class="finding"><b>证据密度并非随深度单调递减，真正的断崖在第VII层</b><p>第I层17/18为●、第IV层（黑色经济）15/16为●——司法判决与制裁文书使「浅层」和「经济层」最硬；第III/V/VI层约半数为◐；第VII层16条中15条◐（93.75%），仅107（强制堕胎/杀婴）有联合国调查确立。深水区的主体是证言与线索，不是已证实的秘密。</p></div>
+<div class="finding"><b>网络行动是全书证据最坚实的活动簇</b><p>Lazarus、Kimsuky、Andariel、BlueNoroff、索尼、WannaCry、Bybit（2025，约15亿美元）、Binance（2026，文档引述超60亿美元）全部●，且有美国起诉/制裁、英国政府归因与区块链取证多重支撑。2025–2026年加密盗窃规模据文档引述升至数十亿美元级。</p></div>
+<div class="finding"><b>证据主干高度集中于四大文献家族</b><p>联合国COI报告（A/HRC/25/63 + CRP.1，2014）及其后续、美国司法部/财政部文书、日本外务省/警察厅记录、韩国政府与法院档案；辅以国际特赦、HRNK、KINU、TJWG等NGO调查。引用域名前三：digitallibrary.un.org（25）、yna.co.kr（23）、amnesty.org（18）。</p></div>
+<div class="finding"><b>文档自带纠错机制：耸动标题被系统性剥离</b><p>3项升级（038/068/082）、6项降级（046/048/077/079/080/109）。「爱泼斯坦平壤档案」只确立通信存在；「琼斯镇朝鲜联系」只确立外交接触、与死亡事件无证据关联；「食人档案」的核心物证未经认证。标题的冲击力与证据的强度被明确分开。</p></div>
+<div class="finding"><b>V–VII层是「恢复版/重构版」，引用须带限定</b><p>编者明示：原始完整研究稿未恢复，V/VI层为扩展恢复版、VII层为重构版；部分URL片段、页码与档案标识符仍未验证。涉及这三层的任何转述都应保留「恢复版」限定，不能当作逐字原始研究。</p></div>
+</div></section>
+<section id="method"><div class="sec-head"><span class="sec-no">SEC.02</span><h2>方法论 · 证据纪律</h2><span class="en">Methodology &amp; Evidence Discipline</span></div>
+<div class="cols2">
+<div class="panel"><h3>原文的分级符号</h3><ul>
+<li><span class="badge doc">●</span><b>有据或强归因</b>：实质性文书证据、司法记录、官方承认或 相互印证的可信调查支撑核心主张；个别细节仍可能有争议。</li>
+<li><span class="badge alg">◐</span><b>指控、争议或未决</b>：间接证据、证言、情报评估或调查报道支撑，但缺乏足够决定性的公开文书。</li>
+<li>分级针对记录的<b>核心主张</b>，不覆盖其全部关联指控；混合结论按子命题分别适用（本卷宗以「分项」标注）。</li>
+<li>符号是编辑性证据分类，<b>不是统计概率</b>。</li>
+</ul></div>
+<div class="panel"><h3>原文的六条推理纪律</h3><ul>
+<li>制裁列名或起诉 ≠ 刑事定罪。</li>
+<li>联合国文件转发政府指控 ≠ 联合国独立认定。</li>
+<li>同源重复报道 ≠ 独立佐证；回忆录的一手证言不能佐证其自身的后续转述。</li>
+<li>法院报道在判决书独立获取前属二手；情报报告「被记录」不等于「内容属实」。</li>
+<li>优先原文语种来源（朝/日/德文机构文书）；不可得文档、受限出版物与未验证页码如实标注，而非重构。</li>
+<li>分析单位是具体历史命题，不是耸动标题。</li>
+</ul></div></div>
+<div class="caveat"><b>恢复版限定（原文编者声明）</b>：第V、VI层为「扩展恢复与来源核查版」，第VII层为「重构版」——均非完整原始研究逐字稿；原始未删节材料未恢复。第I层曾于2026-12-23复核003/008/014/011所引近期报道。本卷宗为上述汇编的<b>二次中文摘要</b>：所有●/◐沿用原文编者分级，未做独立来源认证；2026年事件（011、086、014等）依文档转述，沙箱网络受限未独立复核。</div>
+</section>
+<section id="ice"><div class="sec-head"><span class="sec-no">SEC.03</span><h2>冰山全景 · 七层证据剖面</h2><span class="en">The Iceberg Profile</span></div>
+<p class="lead">水面之上是公众熟知的「可见层」；水面之下逐层深入机构、网络、经济、档案与未决指控。右侧色条为该层 ●（绿）/◐（红纹）构成——<b>越往深处，红色越多</b>：第VII层几乎整层为未决指控。</p>
+<div class="ice-wrap"><svg viewBox="0 0 980 790" width="100%" role="img" aria-label="七层冰山证据剖面图">
+<rect x="0" y="168" width="980" height="622" fill="#31556b" opacity="0.10"/>
+<path d="M0 194 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 228 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 262 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 296 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 330 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 364 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 398 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 432 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 466 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 500 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 534 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 568 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 602 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 636 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 670 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 704 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 738 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<path d="M0 772 q 30 -7 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#31556b" stroke-width="1" opacity="0.16"/>
+<polygon points="314.0,44 346.0,44 454.0,168 206.0,168" fill="#efe6cf" stroke="#2b241a" stroke-width="1.4" opacity="1"/>
+<text x="330" y="102.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#2b241a">I · 水面之上</text>
+<text x="330" y="122.0" text-anchor="middle" font-size="11.5" fill="#2b241a" opacity="0.85">18条 · ●17 ◐1</text>
+<polygon points="206.0,168 454.0,168 466.22302158273385,258 193.77697841726618,258" fill="#d9cba6" stroke="#2b241a" stroke-width="1.4" opacity="0.92"/>
+<text x="330" y="209.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#2b241a">II · 秘密机器</text>
+<text x="330" y="229.0" text-anchor="middle" font-size="11.5" fill="#2b241a" opacity="0.85">16条 · ●15 ◐1</text>
+<polygon points="193.77697841726618,258 466.22302158273385,258 510.44604316546764,348 149.55395683453236,348" fill="#bfb08c" stroke="#2b241a" stroke-width="1.4" opacity="0.92"/>
+<text x="330" y="299.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#2b241a">III · 全球网络</text>
+<text x="330" y="319.0" text-anchor="middle" font-size="11.5" fill="#2b241a" opacity="0.85">15条 · ●8 ◐7</text>
+<polygon points="149.55395683453236,348 510.44604316546764,348 520.6690647482014,438 139.33093525179856,438" fill="#9d9277" stroke="#2b241a" stroke-width="1.4" opacity="0.92"/>
+<text x="330" y="389.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#f1e8d4">IV · 黑色经济</text>
+<text x="330" y="409.0" text-anchor="middle" font-size="11.5" fill="#f1e8d4" opacity="0.85">16条 · ●15 ◐1</text>
+<polygon points="139.33093525179856,438 520.6690647482014,438 560.8920863309353,528 99.10791366906474,528" fill="#77705f" stroke="#2b241a" stroke-width="1.4" opacity="0.92"/>
+<text x="330" y="479.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#f1e8d4">V · 被遗忘的档案</text>
+<text x="330" y="499.0" text-anchor="middle" font-size="11.5" fill="#f1e8d4" opacity="0.85">16条 · ●7 ◐9</text>
+<polygon points="99.10791366906474,528 560.8920863309353,528 569.1151079136691,618 90.88489208633092,618" fill="#4f5252" stroke="#2b241a" stroke-width="1.4" opacity="0.92"/>
+<text x="330" y="569.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#f1e8d4">VI · 深渊</text>
+<text x="330" y="589.0" text-anchor="middle" font-size="11.5" fill="#f1e8d4" opacity="0.85">16条 · ●8 ◐8</text>
+<polygon points="90.88489208633092,618 569.1151079136691,618 610.0,724 50.0,724" fill="#31414d" stroke="#2b241a" stroke-width="1.4" opacity="0.92"/>
+<text x="330" y="667.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#f1e8d4">VII · 不归点</text>
+<text x="330" y="687.0" text-anchor="middle" font-size="11.5" fill="#f1e8d4" opacity="0.85">16条 · ●1 ◐15</text>
+<line x1="0" y1="168" x2="980" y2="168" stroke="#31556b" stroke-width="2" stroke-dasharray="10 5"/>
+<text x="14" y="158" font-size="12.5" fill="#22404f" letter-spacing="2">水面线 · 公众可见度</text>
+<line x1="411.0" y1="106.0" x2="640" y2="106.0" stroke="#b3a075" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="652" y="94.0" font-size="14.5" font-weight="bold" fill="#2b241a">水面之上 <tspan font-size="10.5" fill="#5c5240">THE SURFACE</tspan></text>
+<rect x="652" y="104.0" width="200" height="12" fill="#e9dcc2" stroke="#2b241a" stroke-width="1"/>
+<rect x="652" y="104.0" width="188.9" height="12" fill="#4a6741"/>
+<rect x="840.9" y="104.0" width="11.1" height="12" fill="#a83a2a" opacity="0.75"/>
+<text x="652" y="132.0" font-size="11.5" fill="#5c5240">●17 / ◐1 · 有据率 94%</text>
+<line x1="475.11151079136687" y1="213.0" x2="640" y2="213.0" stroke="#b3a075" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="652" y="201.0" font-size="14.5" font-weight="bold" fill="#2b241a">秘密机器 <tspan font-size="10.5" fill="#5c5240">THE SECRET APPARATUS</tspan></text>
+<rect x="652" y="211.0" width="200" height="12" fill="#e9dcc2" stroke="#2b241a" stroke-width="1"/>
+<rect x="652" y="211.0" width="187.5" height="12" fill="#4a6741"/>
+<rect x="839.5" y="211.0" width="12.5" height="12" fill="#a83a2a" opacity="0.75"/>
+<text x="652" y="239.0" font-size="11.5" fill="#5c5240">●15 / ◐1 · 有据率 94%</text>
+<line x1="501.3345323741007" y1="303.0" x2="640" y2="303.0" stroke="#b3a075" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="652" y="291.0" font-size="14.5" font-weight="bold" fill="#2b241a">全球网络 <tspan font-size="10.5" fill="#5c5240">THE GLOBAL NETWORK</tspan></text>
+<rect x="652" y="301.0" width="200" height="12" fill="#e9dcc2" stroke="#2b241a" stroke-width="1"/>
+<rect x="652" y="301.0" width="106.7" height="12" fill="#4a6741"/>
+<rect x="758.7" y="301.0" width="93.3" height="12" fill="#a83a2a" opacity="0.75"/>
+<text x="652" y="329.0" font-size="11.5" fill="#5c5240">●8 / ◐7 · 有据率 53%</text>
+<line x1="527.5575539568346" y1="393.0" x2="640" y2="393.0" stroke="#b3a075" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="652" y="381.0" font-size="14.5" font-weight="bold" fill="#2b241a">黑色经济 <tspan font-size="10.5" fill="#5c5240">THE BLACK ECONOMY</tspan></text>
+<rect x="652" y="391.0" width="200" height="12" fill="#e9dcc2" stroke="#2b241a" stroke-width="1"/>
+<rect x="652" y="391.0" width="187.5" height="12" fill="#4a6741"/>
+<rect x="839.5" y="391.0" width="12.5" height="12" fill="#a83a2a" opacity="0.75"/>
+<text x="652" y="419.0" font-size="11.5" fill="#5c5240">●15 / ◐1 · 有据率 94%</text>
+<line x1="553.7805755395684" y1="483.0" x2="640" y2="483.0" stroke="#b3a075" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="652" y="471.0" font-size="14.5" font-weight="bold" fill="#2b241a">被遗忘的档案 <tspan font-size="10.5" fill="#5c5240">THE FORGOTTEN FILES</tspan></text>
+<rect x="652" y="481.0" width="200" height="12" fill="#e9dcc2" stroke="#2b241a" stroke-width="1"/>
+<rect x="652" y="481.0" width="87.5" height="12" fill="#4a6741"/>
+<rect x="739.5" y="481.0" width="112.5" height="12" fill="#a83a2a" opacity="0.75"/>
+<text x="652" y="509.0" font-size="11.5" fill="#5c5240">●7 / ◐9 · 有据率 44%</text>
+<line x1="580.0035971223022" y1="573.0" x2="640" y2="573.0" stroke="#b3a075" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="652" y="561.0" font-size="14.5" font-weight="bold" fill="#2b241a">深渊 <tspan font-size="10.5" fill="#5c5240">THE ABYSS</tspan></text>
+<rect x="652" y="571.0" width="200" height="12" fill="#e9dcc2" stroke="#2b241a" stroke-width="1"/>
+<rect x="652" y="571.0" width="100.0" height="12" fill="#4a6741"/>
+<rect x="752.0" y="571.0" width="100.0" height="12" fill="#a83a2a" opacity="0.75"/>
+<text x="652" y="599.0" font-size="11.5" fill="#5c5240">●8 / ◐8 · 有据率 50%</text>
+<line x1="608.5575539568346" y1="671.0" x2="640" y2="671.0" stroke="#b3a075" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="652" y="659.0" font-size="14.5" font-weight="bold" fill="#2b241a">不归点 <tspan font-size="10.5" fill="#5c5240">THE POINT OF NO RETURN</tspan></text>
+<rect x="652" y="669.0" width="200" height="12" fill="#e9dcc2" stroke="#2b241a" stroke-width="1"/>
+<rect x="652" y="669.0" width="12.5" height="12" fill="#4a6741"/>
+<rect x="664.5" y="669.0" width="187.5" height="12" fill="#a83a2a" opacity="0.75"/>
+<text x="652" y="697.0" font-size="11.5" fill="#5c5240">●1 / ◐15 · 有据率 6%</text>
+<text x="20" y="776" font-size="11.5" fill="#5c5240">深度隐喻：层号越大＝公众可见度越低、证据门槛越高（原文冰山图结构）</text>
+</svg>
+<p class="ice-cap">注：冰山形状为示意；各层记录数与 ●/◐ 构成从113条记录数据实时计算。第IV层（黑色经济）有据率94%是「非单调」的关键例外——制裁与司法文书密集；第VII层有据率仅6%。</p>
+</div></section>
+<section id="theme"><div class="sec-head"><span class="sec-no">SEC.04</span><h2>主题横切 · 11个活动截面</h2><span class="en">Thematic Cross-section</span></div>
+<p class="lead">将113条按活动主题重新切分（本卷宗编辑性分组，每条恰归一组），观察哪类活动证据最硬、哪类最依赖证言。<b>网络行动与非法经济</b>几乎全●；<b>人权侵害与社会控制</b>、<b>秘密外交与未解事件</b>则◐占半数或以上。</p>
+<table><tr><th style="width:220px">主题</th><th style="width:56px">条数</th><th style="width:52px">●</th><th style="width:52px">◐</th><th style="width:190px">证据构成</th><th>代表档案</th></tr>
+<tr><td><b>网络行动与加密盗窃</b></td><td class="num">12</td><td class="num" style="color:var(--ok)">12</td><td class="num" style="color:var(--seal)">0</td>
+<td><span class="lbar"><i class="d" style="width:100.0%"></i><i class="a" style="width:0.0%"></i></span></td>
+<td><div class="chips"><span class="chip">002 Lazarus Group</span> <span class="chip">006 索尼影业黑客事件</span> <span class="chip">007 WannaCry 勒索蠕虫</span></div></td></tr>
+<tr><td><b>情报与安全机构</b></td><td class="num">16</td><td class="num" style="color:var(--ok)">15</td><td class="num" style="color:var(--seal)">1</td>
+<td><span class="lbar"><i class="d" style="width:93.8%"></i><i class="a" style="width:6.2%"></i></span></td>
+<td><div class="chips"><span class="chip">013 国家保卫省（MSS）</span> <span class="chip">014 统一战线部（UFD）</span> <span class="chip">019 35号室（对外情报调查部）</span></div></td></tr>
+<tr><td><b>绑架与强迫失踪</b></td><td class="num">11</td><td class="num" style="color:var(--ok)">6</td><td class="num" style="color:var(--seal)">5</td>
+<td><span class="lbar"><i class="d" style="width:54.5%"></i><i class="a" style="width:45.5%"></i></span></td>
+<td><div class="chips"><span class="chip">001 日本人绑架问题</span> <span class="chip">016 淀号劫机事件</span> <span class="chip">018 大韩航空YS-11劫机事件</span></div></td></tr>
+<tr><td><b>暗杀·恐袭·渗透</b></td><td class="num">8</td><td class="num" style="color:var(--ok)">4</td><td class="num" style="color:var(--seal)">4</td>
+<td><span class="lbar"><i class="d" style="width:50.0%"></i><i class="a" style="width:50.0%"></i></span></td>
+<td><div class="chips"><span class="chip">003 大韩航空858号班机爆炸</span> <span class="chip">004 金正男遇刺案</span> <span class="chip">005 青瓦台袭击事件（1·21）</span></div></td></tr>
+<tr><td><b>非法经济与制裁规避</b></td><td class="num">15</td><td class="num" style="color:var(--ok)">14</td><td class="num" style="color:var(--seal)">1</td>
+<td><span class="lbar"><i class="d" style="width:93.3%"></i><i class="a" style="width:6.7%"></i></span></td>
+<td><div class="chips"><span class="chip">015 39号室</span> <span class="chip">038 万景峰92号</span> <span class="chip">048 弹珠机帝国（朝总联）</span></div></td></tr>
+<tr><td><b>采购与扩散网络</b></td><td class="num">3</td><td class="num" style="color:var(--ok)">1</td><td class="num" style="color:var(--seal)">2</td>
+<td><span class="lbar"><i class="d" style="width:33.3%"></i><i class="a" style="width:66.7%"></i></span></td>
+<td><div class="chips"><span class="chip">039 柏林使馆核采购</span> <span class="chip">047 IAEA「双重人生」尹浩镇</span> <span class="chip">075 阿萨德化学联系</span></div></td></tr>
+<tr><td><b>人力间谍个案</b></td><td class="num">8</td><td class="num" style="color:var(--ok)">4</td><td class="num" style="color:var(--seal)">4</td>
+<td><span class="lbar"><i class="d" style="width:50.0%"></i><i class="a" style="width:50.0%"></i></span></td>
+<td><div class="chips"><span class="chip">037 王在山间谍团案</span> <span class="chip">040 元正花间谍案</span> <span class="chip">041 延边情报战</span></div></td></tr>
+<tr><td><b>强迫劳动与拘禁体系</b></td><td class="num">6</td><td class="num" style="color:var(--ok)">3</td><td class="num" style="color:var(--seal)">3</td>
+<td><span class="lbar"><i class="d" style="width:50.0%"></i><i class="a" style="width:50.0%"></i></span></td>
+<td><div class="chips"><span class="chip">057 第12号教化所（전거리）</span> <span class="chip">060 「十年无陆地」远洋强迫劳动</span> <span class="chip">061 西伯利亚伐木古拉格</span></div></td></tr>
+<tr><td><b>人权侵害与社会控制</b></td><td class="num">11</td><td class="num" style="color:var(--ok)">2</td><td class="num" style="color:var(--seal)">9</td>
+<td><span class="lbar"><i class="d" style="width:18.2%"></i><i class="a" style="width:81.8%"></i></span></td>
+<td><div class="chips"><span class="chip">012 奥托·瓦姆比尔案</span> <span class="chip">042 外交官「人质制度」</span> <span class="chip">064 平壤精英性交易网络</span></div></td></tr>
+<tr><td><b>精英政治与清洗</b></td><td class="num">5</td><td class="num" style="color:var(--ok)">1</td><td class="num" style="color:var(--seal)">4</td>
+<td><span class="lbar"><i class="d" style="width:20.0%"></i><i class="a" style="width:80.0%"></i></span></td>
+<td><div class="chips"><span class="chip">010 金正恩的瑞士秘密童年</span> <span class="chip">017 黄长烨叛逃</span> <span class="chip">098 张成泽家族清洗</span></div></td></tr>
+<tr><td><b>秘密外交·历史战争·未解事件</b></td><td class="num">18</td><td class="num" style="color:var(--ok)">9</td><td class="num" style="color:var(--seal)">9</td>
+<td><span class="lbar"><i class="d" style="width:50.0%"></i><i class="a" style="width:50.0%"></i></span></td>
+<td><div class="chips"><span class="chip">066 拒绝自由的囚徒</span> <span class="chip">069 摩萨德平壤秘密任务（1992）</span> <span class="chip">070 朝鲜的秘密越南战争</span></div></td></tr>
+</table>
+<p class="note" style="margin-top:8px">分组为编者评估（Assessment）：如021/022（技术侦察局/121局）归入网络行动而非机构层，042（外交官人质制度）归入社会控制。原文层级归属见 SEC.05。</p>
+</section>
+<section id="dossier"><div class="sec-head"><span class="sec-no">SEC.05</span><h2>七层档案全录 · 113条</h2><span class="en">The Complete Register</span></div>
+<p class="lead">按原文编号与层级排列。每条含：中文标题（部分人名为音译，已标注）、原文英文标题、编者分级、中文概述与「限定」要点。来源数为该条正文引用URL数（含重复）。</p>
+<div class="level" id="lvI">
+<div class="level-head"><div class="lv-roman">I</div>
+<div class="lv-tt"><h3>水面之上</h3><div class="en">The Surface · FILES 001–018</div></div>
+<div class="lv-stat"><b>18</b> 条 · ●17 ◐1<br><span class="lbar"><i class="d" style="width:94.4%"></i><i class="a" style="width:5.6%"></i></span></div></div>
+<div class="lv-intro">公开报道、司法记录与官方承认构成的「可见层」：绑架、恐袭、网络行动与核心机构。18条中17条为●，是全书证据最硬的一层。</div>
+<div class="cards">
+<div class="rc">
+<div class="rc-top"><span class="rc-id">001</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 5</span></div>
+<h4>日本人绑架问题</h4>
+<div class="en-t">Japanese Citizen Abductions</div>
+<p>1970年代至1980年代初朝鲜绑架日本公民。金正日2002年9月日朝首脑会谈时承认绑架；日本政府官方认定17名受害者，其中5人于2002年返日，其余下落至今仍是外交与人道争端。</p>
+<div class="lim">官方认定个案不能外推至全部疑似失踪者；朝方对部分受害者的解释仍有争议。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">002</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 3</span></div>
+<h4>Lazarus Group</h4>
+<div class="en-t">Lazarus Group</div>
+<p>朝鲜国家关联网络行动的业界统称，美方认定其隶属侦察总局（RGB）；涉破坏性攻击、间谍活动与金融盗窃。该名称覆盖多个重叠的活动簇，而非单一组织单元。</p>
+<div class="lim">起诉书确立的是正式指控而非定罪；内部人事与指挥结构不公开，创立年份不宜精确化。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">003</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 4</span></div>
+<h4>大韩航空858号班机爆炸</h4>
+<div class="en-t">KAL 858 Bombing (1987)</div>
+<p>1987年11月29日KAL858国际航班被炸毁，机上115人全部遇难。韩国调查归因于朝鲜特工（含金贤姬）；2007年国情院复查重申归因。</p>
+<div class="lim">复查同时承认韩国当局曾政治利用此案；原始刑事卷宗与情报记录未独立获取；2026年11月韩方首次赴缅甸实地调查。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">004</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 3</span></div>
+<h4>金正男遇刺案</h4>
+<div class="en-t">Kim Jong-nam Assassination (2017)</div>
+<p>2017年2月13日金正男在马来西亚被杀。美国2018年2月正式归因朝鲜政府，并依《化学生物武器管制法》实施制裁；马来西亚刑事程序独立记录了相关阴谋。</p>
+<div class="lim">马来西亚法院未最终认定政治主使；官方归因不等于司法裁定。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">005</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 4</span></div>
+<h4>青瓦台袭击事件（1·21）</h4>
+<div class="en-t">The Blue House Raid (1968)</div>
+<p>1968年1月21日朝鲜武装人员潜入汉城，企图袭击总统府、刺杀朴正熙，行动失败。美国同期外交与情报档案（FRUS）有完整记录。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">006</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 3</span></div>
+<h4>索尼影业黑客事件</h4>
+<div class="en-t">Sony Pictures Hack (2014)</div>
+<p>2014年11–12月索尼影业遭破坏性攻击、数据窃取与政治胁迫。FBI于2014年12月19日公开归因朝鲜；后续独立技术研究与2020/2021年美国刑事起诉强化归因。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">007</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 5</span></div>
+<h4>WannaCry 勒索蠕虫</h4>
+<div class="en-t">WannaCry (2017)</div>
+<p>2017年5月12日起全球爆发，英国NHS医疗系统受重创。英美政府2017年12月公开归因朝鲜（Lazarus关联）；私营安全研究发现其与既往已归因朝鲜行动的实质关联。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">008</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 3</span></div>
+<h4>Bybit 交易所被盗</h4>
+<div class="en-t">Bybit Heist (2025)</div>
+<p>2025年2月21日Bybit约15亿美元加密资产被盗。FBI归因朝鲜TraderTraitor；Sygnia等区块链取证机构发布佐证评估。</p>
+<div class="lim">Bybit拒绝公布完整调查报告（CoinDesk 2026年11月报道）；金额为估算。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">009</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 5</span></div>
+<h4>仰光爆炸案</h4>
+<div class="en-t">Rangoon Bombing (1983)</div>
+<p>1983年10月9日缅甸仰光爆炸， 针对到访的韩国总统全斗焕。缅甸政府调查归因朝鲜当局，结论提交联合国（A/39/456/Add.1）。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">010</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 4</span></div>
+<h4>金正恩的瑞士秘密童年</h4>
+<div class="en-t">Kim Jong-un&#x27;s Secret Swiss Childhood (1990s–2000)</div>
+<p>多家媒体调查、同学访谈与金家关联人士记述显示，金正恩1990年代曾化名在瑞士就学（最强报道时段1998–2000）。</p>
+<div class="lim">瑞士联邦委员会2017年声明无官方证据确立其就学事实；仅承认部分媒体报道可信。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">011</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 5</span></div>
+<h4>Binance 交易所被盗（2026）</h4>
+<div class="en-t">Binance Heist (2026)</div>
+<p>文档引述：2026年10月29日Binance遭窃超60亿美元；FBI两日后归因朝鲜；司法部11月23日提起民事没收行动追讨超10亿美元；Chainalysis追踪报告佐证。</p>
+<div class="lim">属文档转述的2026年报道事件，本卷宗未独立复核原始来源。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">012</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 4</span></div>
+<h4>奥托·瓦姆比尔案</h4>
+<div class="en-t">The Otto Warmbier Case (2016–2017)</div>
+<p>美国大学生2016年1月在朝被捕、判15年劳教；2017年6月以严重神经损伤状态返美，6月19日死亡。2018年12月美国联邦法院缺席判决朝鲜对酷刑、劫持人质与法外处决负民事责任。</p>
+<div class="lim">致伤具体情节部分未解；判决为缺席判决，朝方未应诉。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">013</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 5</span></div>
+<h4>国家保卫省（MSS）</h4>
+<div class="en-t">Ministry of State Security (MSS)</div>
+<p>朝鲜核心国内安全机关：政治监控、反间谍、政治案件侦办与拘禁。广泛见于联合国COI报告、各国政府评估与国际制裁文书。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">014</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 4</span></div>
+<h4>统一战线部（UFD）</h4>
+<div class="en-t">United Front Department (UFD)</div>
+<p>劳动党 历史上主管朝韩事务与统战工作的部门。韩方报告2024年改组为「第10局」；2026年4月报道指外务省可能接管对韩职能。</p>
+<div class="lim">公开记录无法厘清当前确切职能划分。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">015</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 3</span></div>
+<h4>39号室</h4>
+<div class="en-t">Office 39</div>
+<p>劳动党外汇创收与领导层金融网络的核心实体。2010年美国13551号行政令、2016年联合国制裁先后列名。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">016</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 5</span></div>
+<h4>淀号劫机事件</h4>
+<div class="en-t">The Yodogo Hijacking (1970)</div>
+<p>1970年3月31日日本赤军派劫持日航351号机（淀号）飞抵朝鲜获庇护；幸存成员与朝鲜当局建立长期联系，日本调查后将部分成员与绑架日本人案关联。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">017</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 5</span></div>
+<h4>黄长烨叛逃</h4>
+<div class="en-t">Hwang Jang-yop’s Defection (1997)</div>
+<p>1997年2月12日劳动党高层、主体思想理论家黄长烨在北京请求庇护，经菲律宾于4月20日抵韩；引发中朝韩三方外交交涉，为高层级政治叛逃。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">018</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 4</span></div>
+<h4>大韩航空YS-11劫机事件</h4>
+<div class="en-t">Korean Air YS-11 Hijacking (1969)</div>
+<p>1969年12月11日国内航班被劫往朝鲜；1970年2月39人获释返韩，11名乘客机组至今下落不明。2020年2月联合国专家要求朝鲜澄清其命运并促成遣返。</p>
+<div class="lim">被强迫失踪部分仍未解决。</div>
+</div>
+</div></div>
+<div class="level" id="lvII">
+<div class="level-head"><div class="lv-roman">II</div>
+<div class="lv-tt"><h3>秘密机器</h3><div class="en">The Secret Apparatus · FILES 019–034</div></div>
+<div class="lv-stat"><b>16</b> 条 · ●15 ◐1<br><span class="lbar"><i class="d" style="width:93.8%"></i><i class="a" style="width:6.2%"></i></span></div></div>
+<div class="lv-intro">党和军队的情报/安全机构谱系：RGB及其前身、保卫省、组织指导部、信息管控小组。16条中15条●，主要靠联合国制裁登记、美韩政府文书与官方组织图确立；机构沿革与番号重叠是主要限定。</div>
+<div class="cards">
+<div class="rc">
+<div class="rc-top"><span class="rc-id">019</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>35号室（对外情报调查部）</h4>
+<div class="en-t">Office 35</div>
+<p>劳动党对外情报与秘密行动机关。联合国认定其2009年初与作战部、军队侦察局合并为侦察总局（RGB）。</p>
+<div class="lim">历史机构；独立存续未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">020</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>侦察总局（RGB）/ 586部队</h4>
+<div class="en-t">Reconnaissance General Bureau (RGB) — Unit</div>
+<p>2009年整合党军情报部门成立的朝鲜主要情报机关，联合国列名；政府评估关联对外情报、秘密国家活动与网络行动。「586部队」是制裁登记中的别名。</p>
+<div class="lim">586部队非独立下属单位；2025年改组为报道信息。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">021</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>技术侦察局</h4>
+<div class="en-t">Technical Reconnaissance Bureau</div>
+<p>RGB下属技术情报与国家网络能力机关，别名「第三局」；2023年2月韩国、5月美国先后制裁列名。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">022</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>121局</h4>
+<div class="en-t">Bureau 121</div>
+<p>网络情报评估中常见的朝鲜黑客部队番号。韩国官方《2023北韓理解》明确：121局正式名称为技术侦察局。</p>
+<div class="lim">确切组织对应关系有争议；创立日期未证实；与021条目存在机构重叠。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">023</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>组织指导部（OGD）</h4>
+<div class="en-t">Organization and Guidance Department</div>
+<p>劳动党政治监督中枢：重要人事任命、党组织、政治纪律与领袖指令执行。2016年美国、2017年联合国制裁列名。</p>
+<div class="lim">属政治与组织控制机关，非传统情报搜集机构。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">024</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>军队保卫司令部（MSC）</h4>
+<div class="en-t">Military Security Command (MSC)</div>
+<p>军队内部反间谍与政治安全机关，监控军人政治忠诚、侦办军中政治案件；别名军事保卫局。</p>
+<div class="lim">与保卫省、护卫司令部职能不同；当代确切番号不确定。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">025</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>38号室</h4>
+<div class="en-t">Office 38</div>
+<p>历史上管理领导层国内资金的机构，与39号室的外汇创收职能有分工（非绝对）。</p>
+<div class="lim">2016年9月韩国统一部组织图删除该机构，官方评估已并入39号室；独立存续未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">026</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>225局</h4>
+<div class="en-t">Bureau 225</div>
+<p>对韩秘密工作机关的历史番号：对外联络部→2009年225局→2016年4月改称文化交流局；韩国国情院确认此番号沿革。</p>
+<div class="lim">历史番号；后继结构需限定表述。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">027</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>护卫司令部</h4>
+<div class="en-t">Guard Command</div>
+<p>军队系统的领导层警卫机关。韩国统一部2026年1月机构人名录单独列载。</p>
+<div class="lim">与其他党/国警卫机构不可混同。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">028</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>109小组</h4>
+<div class="en-t">Group 109</div>
+<p>2003–2004年设立的跨部门联合检查组，查禁外国影视与未经授权信息；成员来自保卫、警察等部门。联合国秘书长2023年报告列载。</p>
+<div class="lim">属国内信息管控机制，非对外情报机关。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">029</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>作战部</h4>
+<div class="en-t">Operations Department</div>
+<p>劳动党秘密情报行动的人员准备与支援机关。联合国认定其2009年并入RGB；Bermudez研究指RGB第一局为其直接后继。</p>
+<div class="lim">历史机构。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">030</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 0</span></div>
+<h4>「5号事件」与「9号事件」</h4>
+<div class="en-t">Incident 5 &amp; Incident 9</div>
+<p>据称1970年代初政治秘密警察的案件分类术语：9号涉批评金日成、5号涉侮辱金日成。源自前安全教官孔卓浩（Kong Thak-ho，音译）回忆录（Tertitskiy 2018转述）。</p>
+<div class="lim">原始行政定义未获取；未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">031</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>保卫省第7局</h4>
+<div class="en-t">Bureau 7</div>
+<p>政治犯收容所（管理所）行政主管局，别名监狱局/农场指导局。英国2020年7月依全球人权制裁机制列名。</p>
+<div class="lim">与警察系统普通教化行政相区别。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">032</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>27局</h4>
+<div class="en-t">Bureau 27</div>
+<p>通信监视与信息管控机关（传输监视局）。联合国COI详细调查报告引用。</p>
+<div class="lim">确切隶属层级、创立日期与当代独立地位均未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">033</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>114小组</h4>
+<div class="en-t">Group 114</div>
+<p>据称2012年由保卫省与党宣传鼓动部联合组建的思想整肃检查组，职能与109/118小组重叠。美国务院2018年报告列载。</p>
+<div class="lim">历史检查机构；延续性未证实；脱北者证言中出现较少。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">034</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>118小组</h4>
+<div class="en-t">Group 118</div>
+<p>据称最初为打击非法毒品而设的跨部门执法组织，后获信息管控职能；美国务院2018年报告与专业研究列载。</p>
+<div class="lim">历史检查机构；延续性未证实。</div>
+</div>
+</div></div>
+</section>
+<footer><div>源文件：Iceberg_Bibliography_113.pdf（160页 · WeasyPrint 68.0 生成 · @Yussoonn_）<br>解析：pypdf 全文提取 → 113条结构化 → 中文标注 → 本卷宗；全部计数由数据计算。</div><div class="fs">冰山卷宗 · NK-113 · 二〇二六年十二月三十日</div></footer>
+</div>
+</nav><div class="wrap">
+<div class="cover" style="padding:34px 40px 28px;">
+<div class="stamp" style="width:104px;height:104px;"><span class="s1">中册</span><span class="s2">NK-113 · 全三册</span><span class="s3">公开源汇编</span></div>
+<div class="kicker">DOCUMENTARY REFERENCE DOSSIER · 文献参考卷宗</div>
+<h1 style="font-size:31px;">朝鲜情报与国家秘密活动「冰山」<span class="thin">第III–V层 · 035–081</span></h1>
+<p class="subtitle">基于 @Yussoonn_ 编著160页书目汇编（2026年12月）的结构化中文摘要。全部保留原文 ●/◐ 证据分级；研究截止2026-12-20。本册为三册之一，合计覆盖113条档案。</p>
+</div>
+<section id="dossier"><div class="sec-head"><span class="sec-no">SEC.05</span><h2>七层档案全录 · 113条</h2><span class="en">The Complete Register</span></div>
+<p class="lead">按原文编号与层级排列。每条含：中文标题（部分人名为音译，已标注）、原文英文标题、编者分级、中文概述与「限定」要点。来源数为该条正文引用URL数（含重复）。</p>
+<div class="level" id="lvIII">
+<div class="level-head"><div class="lv-roman">III</div>
+<div class="lv-tt"><h3>全球网络</h3><div class="en">The Global Network · FILES 035–049</div></div>
+<div class="lv-stat"><b>15</b> 条 · ●8 ◐7<br><span class="lbar"><i class="d" style="width:53.3%"></i><i class="a" style="width:46.7%"></i></span></div></div>
+<div class="lv-intro">对外间谍网络与海外行动：Kimsuky/Andariel/BlueNoroff、在日渗透、外交采购、伪装IT劳工。15条中8●7◐——网络行动归因坚实，人力情报个案多依赖匿名源与未获取的原始卷宗。</div>
+<div class="cards">
+<div class="rc">
+<div class="rc-top"><span class="rc-id">035</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>Kimsuky</h4>
+<div class="en-t">Kimsuky</div>
+<p>国家支持的网络间谍组织（APT43/Emerald Sleet/Velvet Chollima）， 针对政府官员、外交人员、学者、记者与智库。归因RGB；2025年10月MSMT报告关联RGB「63研究所」。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">036</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>Andariel</h4>
+<div class="en-t">Andariel</div>
+<p>APT45/Onyx Sleet：军事、核、工业技术间谍活动兼金融行动。2019年美财政部列为Lazarus子群；2024年7月国际联合公告关联RGB第三局；2025年MSMT关联「970所」。</p>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">037</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>王在山间谍团案</h4>
+<div class="en-t">Wangjaesan Spy Ring (2011)</div>
+<p>2011–2013年韩国起诉的地下网络案，检方关联劳动党225局；主犯获刑7年；据称1993年起建立联系。最高法院判决公开可查。</p>
+<div class="lim">需区分检方叙事、可采证据与法院实际认定。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">038</span><span class="rc-badge doc">● 有据/强归因</span><span class="tag">◐→● 建议升级</span><span class="rc-src">来源 0</span></div>
+<h4>万景峰92号</h4>
+<div class="en-t">Mangyongbong-92</div>
+<p>1992年投入运营的朝日客货轮（元山—新潟）。日本警察1998–2004年调查将其与安保物资非法出口、在日情报员通信关联；2004年6月警察厅代表向参议院报告调查结论。</p>
+<div class="lim">既有合法运输功能；应表述为具体日方调查结论而非泛化怀疑。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">039</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 0</span></div>
+<h4>柏林使馆核采购</h4>
+<div class="en-t">Berlin Embassy Nuclear Procurement</div>
+<p>德国宪法保卫局（BfV）局长2018年2月通过NDR披露：朝鲜驻柏林使馆2014–2017年采购涉导弹乃至核计划的两用物项；2016–2017年收到采购线索。</p>
+<div class="lim">指控涉两用技术采购而非成品武器；需区分疑似军用最终用途与已证实武器采购。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">040</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>元正花间谍案</h4>
+<div class="en-t">The Won Jeong-hwa Espionage Affair (2008)</div>
+<p>2001年以脱北者身份入韩，为朝鲜国家安全保卫部搜集军事情报、脱北者与国防设施信息；2008年10月水原地院判5年，六类国安法罪名成立。</p>
+<div class="lim">需区分已定罪行为、绑架相关认定与暗杀指控。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">041</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 0</span></div>
+<h4>延边情报战</h4>
+<div class="en-t">Yanbian Intelligence War (2014–2015)</div>
+<p>《东亚日报》2015年9月独家：RGB（金英哲）与国家安全保卫部（金元弘）在中国延边「忠诚竞争」；据称2015年3月5–8名朝鲜工作员因企图绑架韩国人被中方拘留。</p>
+<div class="lim">全部依赖匿名消息源；中方警方与拘留记录未独立证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">042</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 0</span></div>
+<h4>外交官「人质制度」</h4>
+<div class="en-t">The Diplomatic Hostage System</div>
+<p>太永浩（2016叛逃）、赵成吉、柳贤宇、李日圭等叛逃外交官证述：驻外期间直系亲属须留居国内，作为防叛逃胁迫机制。</p>
+<div class="lim">与更广泛的家属连坐制度一致，但普遍性成文政策未证实；个案证据性质不一。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">043</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>BlueNoroff</h4>
+<div class="en-t">BlueNoroff</div>
+<p>金融动机网络行动集群（历史APT38）， 针对银行、支付基础设施与加密企业；2016年孟加拉央行案为其标志。2019年财政部列名；2025年MSMT指该集群已分化为TraderTraitor与CryptoCore，关联RGB「110研究所」。</p>
+<div class="lim">各标签关系需按时间限定，不可互换使用。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">044</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>伪装IT劳工</h4>
+<div class="en-t">Undercover IT Workers</div>
+<p>朝鲜海外IT劳动力创汇体系，部分以欺诈身份受雇于外国企业；涉制裁规避、企业敏感信息访问、勒索与知识产权盗窃。2022年5月、2023年10月美韩联合公告。</p>
+<div class="lim">需区分合法技术劳务与欺诈就业；2010年代至2026年持续演进。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">045</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>加密货币间谍案</h4>
+<div class="en-t">Cryptocurrency Espionage</div>
+<p>2022年4月韩国军警检联合披露：朝鲜工作员以加密货币酬付被招募的韩国人员——加密业者7亿韩元、现役大尉4800万韩元， 意图获取联合指挥控制基础设施机密。</p>
+<div class="lim">金额为调查机关通报而非独立重建；更大范围渗透未遂。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">046</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="tag">●→◐ 建议降级</span><span class="rc-src">来源 0</span></div>
+<h4>「唐吉诃德」辛光洙案</h4>
+<div class="en-t">Don Quixote (1980–1985)</div>
+<p>朝鲜工作员辛光洙1980年6月在日本绑架原敕晃并冒用其身份取得护照；1985年6月韩国当局披露间谍案；日本警方签发逮捕令。</p>
+<div class="lim">「唐吉诃德小说密码」文学代码指控未证实；原始审讯记录缺失。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">047</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 0</span></div>
+<h4>IAEA「双重人生」尹浩镇</h4>
+<div class="en-t">Double Life at the IAEA (1990s)</div>
+<p>尹浩镇为朝鲜驻维也纳外交官（1993年IAEA参会名单：参赞、候补常驻代表），2009年7月联合国以核采购（南川江贸易会社社长、铀浓缩采购）列名。</p>
+<div class="lim">他是朝方驻IAEA代表，不是IAA雇员或渗透者；外交职衔须纠正；奥德调查记录缺失。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">048</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="tag">●→◐ 建议降级</span><span class="rc-src">来源 0</span></div>
+<h4>弹珠机帝国（朝总联）</h4>
+<div class="en-t">Pyongyang’s Pachinko Empire (1970s–2000s)</div>
+<p>日本警方调查朝总联关联弹珠机业者及金融机构是否向朝鲜非法汇款；1999年5月国会答辩记录在案。</p>
+<div class="lim">总额、中央化所有权与族群泛化均无依据；在日韩裔、朝总联关联者、涉案个体是不同范畴。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">049</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 0</span></div>
+<h4>日本前阁僚关联疑云</h4>
+<div class="en-t">Japanese Cabinet Connection</div>
+<p>2002年10月《华盛顿邮报》转引《产经新闻》：一名在韩裔商人与朝鲜工作员关联，并与某日本前阁僚建立商业合伙；报道出现于日朝首脑会谈与绑架承认之后。</p>
+<div class="lim">商人、工作员、前阁僚身份全部未披露；原始产经报道未获取；不得点名政治人物。</div>
+</div>
+</div></div>
+<div class="level" id="lvIV">
+<div class="level-head"><div class="lv-roman">IV</div>
+<div class="lv-tt"><h3>黑色经济</h3><div class="en">The Black Economy · FILES 050–065</div></div>
+<div class="lv-stat"><b>16</b> 条 · ●15 ◐1<br><span class="lbar"><i class="d" style="width:93.8%"></i><i class="a" style="width:6.2%"></i></span></div></div>
+<div class="lv-intro">伪钞、毒品、军火、走私、强迫劳动与保险欺诈的创汇体系。16条中15●：司法判决、制裁行政认定与联合国专家小组报告密集。注意多数条目为「分项分级」——个案/业务有据，中央化指挥或系统性欺诈另当别论。</div>
+<div class="cards">
+<div class="rc">
+<div class="rc-top"><span class="rc-id">050</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 0</span></div>
+<h4>超级美钞（Supernotes）</h4>
+<div class="en-t">Supernotes</div>
+<p>1980年代末起国际流通的高仿100美元伪钞。美方认定部分流通与分销涉朝鲜；特勤局、FBI、司法部多年调查。</p>
+<div class="mixnote">● 分销流通 / ◐ 制造归因</div>
+<div class="lim">流通有据（●）与制造源头归因（◐）必须分开；BDA等银行涉案不等于制造证据。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">051</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>北欧外交走私丑闻（1976）</h4>
+<div class="en-t">Scandinavian Diplomatic Scandal (1976)</div>
+<p>1976年10–11月丹麦、挪威、瑞典、芬兰调查揭露朝鲜外交人员非法分销酒类、烟草与毒品；多国驱逐外交人员。</p>
+<div class="lim">早期公开案例：利用外交特权创汇；各国调查结论细节有别。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">052</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 0</span></div>
+<h4>全球毒品网络</h4>
+<div class="en-t">North Korea’s Global Narcotics Network</div>
+<p>1970年代起朝鲜公民、外交官与国家关联实体 多次出现在各国毒品案件中；标志案例：2003年澳大利亚「峰水号」约150公斤海洛因案。</p>
+<div class="mixnote">● 个案行动 / ◐ 中央化全球指挥</div>
+<div class="lim">个案查获（●）不等于朝鲜境内制造或平壤中央指挥（◐）；美方评估属指控。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">053</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>Glocom–Pan Systems</h4>
+<div class="en-t">Glocom–Pan Systems</div>
+<p>军用通信设备品牌Glocom的公开商业网络。2016–2017联合国专家小组调查将其与Pan Systems平壤及RGB人员关联；涉马来西亚、新加坡、中国实体。</p>
+<div class="lim">商业组织与国家关联采购销售的典型样本；新加坡实体持续参与有争议。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">054</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 0</span></div>
+<h4>非洲外交野生动物走私</h4>
+<div class="en-t">The African Diplomatic Wildlife Trafficking Network</div>
+<p>GI-TOC 2017年调查（Rademeyer）：1986年以来非洲至少31起外交象牙/犀角走私案中，18起涉朝鲜公民；安哥拉、莫桑比克、南非使馆人员涉案。</p>
+<div class="mixnote">● 反复个案 / ◐ 中央化网络</div>
+<div class="lim">为已识别个案而非全面统计，不能据此估算市场份额；「中央化大陆网络」未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">055</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 0</span></div>
+<h4>金星银行（维也纳）</h4>
+<div class="en-t">Golden Star Bank</div>
+<p>1982年设立的维也纳银行，据称为朝鲜大成银行子公司；受奥地利与外国情报机关长期审查，2004年停业。</p>
+<div class="mixnote">● 存在与银行业务 / ◐ 秘密扩散融资</div>
+<div class="lim">奥地利2003年度宪法保卫报告明确：「未发现参与扩散交易的具体证据」——此为关键限定而非违法认定。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">056</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>万寿台的非洲帝国</h4>
+<div class="en-t">Mansudae’s African Empire</div>
+<p>万寿台海外开发公司：纳米比亚英雄陵园、国家宫、独立纪念馆，塞内加尔非洲复兴纪念碑，莫桑比克萨莫拉纪念碑等。2017年8月5日联合国列名（KPe.050）。</p>
+<div class="lim">海外创汇与劳工剥削调查焦点；冷战外交关系为其铺路。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">057</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 0</span></div>
+<h4>第12号教化所（전거리）</h4>
+<div class="en-t">Jongori — Prison Factory No. 12</div>
+<p>咸镜北道会宁附近的教化所（전거리교화소）（矫正监狱）：幸存者证述强制劳动、营养不良与虐待；被遣返女性尤为相关。2024年NKHR调查涉拘禁设施为外国市场生产的指控。</p>
+<div class="mixnote">● 拘禁设施与强迫劳动 / ◐ 出口链</div>
+<div class="lim">「第12号监狱工厂」为编辑性称呼非官方番号；完整出口链归因未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">058</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>清川江号事件</h4>
+<div class="en-t">Chong Chon Gang (2013)</div>
+<p>2013年7月巴拿马拦截朝鲜籍货轮，查获古巴产未申报军备。联合国专家小组认定违反制裁；古巴称系「旧装备送修后返还」。</p>
+<div class="lim">「送修」安排不豁免适用制裁；Ocean Maritime Management后被列名。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">059</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 0</span></div>
+<h4>汇业银行（BDA）事件</h4>
+<div class="en-t">Banco Delta Asia Scandal (2005)</div>
+<p>2005年9月15日美财政部依《爱国者法》311条认定澳门汇业银行为「主要洗钱关注对象」；澳门冻结约2500万美元朝鲜关联账户；2007年3月财政部宣布后续处理安排。</p>
+<div class="mixnote">● 行政认定与外交后果 / ◐ 资产犯罪来源</div>
+<div class="lim">属行政认定而非刑事定罪；单笔资产犯罪来源（◐）与行政后果（●）须分开。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">060</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 0</span></div>
+<h4>「十年无陆地」远洋强迫劳动</h4>
+<div class="en-t">Ten Years Without Land</div>
+<p>EJF 2025年2月调查：12艘中国远洋金枪渔船上的朝鲜劳工（2019–2024），据印尼/菲律宾船员证述：长期与家庭隔绝、行动通信受限、超时劳动、无法离职、收入被截留。</p>
+<div class="mixnote">● 强迫劳动指控 / ◐ 确切时长</div>
+<div class="lim">「整整十年」的确切时长未证实；与Outlaw Ocean的陆上加工调查是不同项目。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">061</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 0</span></div>
+<h4>西伯利亚伐木古拉格</h4>
+<div class="en-t">The Siberian Timber Gulag (1967–)</div>
+<p>1967年3月2日苏朝林业协定：朝鲜劳工赴哈巴罗夫斯克/阿穆尔伐木创汇。国际特赦1996年估计初期约2万人、1990年代中期2500–6000人。</p>
+<div class="mixnote">● 历史劳役体系 / ◐ 无限期延续</div>
+<div class="lim">估计非官方登记；历史劳役体系（●）与延续至今的机构连续性（◐）须分开。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">062</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 0</span></div>
+<h4>坦桑尼亚「假医生」诊所</h4>
+<div class="en-t">Tanzania — False Doctors, False Cures (2016)</div>
+<p>RFA 2015–2016调查后，坦桑尼亚卫生部副部长2016年4月15日下令关闭两家朝鲜人经营诊所（Kariakoo等）：资质、监管与治疗问题。</p>
+<div class="mixnote">● 诊所关闭与违规 / ◐ 广泛医疗欺诈</div>
+<div class="lim">关闭与违规（●）有据；更广泛的医疗欺诈指控（◐）未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">063</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 0</span></div>
+<h4>英美烟草（BAT）案</h4>
+<div class="en-t">British American Tobacco Files (2007–2017)</div>
+<p>BAT 2007年宣布退出朝鲜烟草业务后，经新加坡子公司与第三方安排继续经营至2017年，交易触及美国金融机构。2023年4月美国宣布执法：母公司DPA、新加坡子公司认罪。</p>
+<div class="lim">司法确立的制裁违反案；行为期2007–2017。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">064</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 0</span></div>
+<h4>平壤精英性交易网络</h4>
+<div class="en-t">Pyongyang’s Elite Sex Ring</div>
+<p>RFA记者2020年8月6日匿名源报道：涉女大学生与权贵客户的组织性商业性剥削网络；据称2020年7月20日处决6人（含4名党干部）。</p>
+<div class="lim">全部匿名源；证据不确立大学的机构责任，不得点名未具名个人。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id">065</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 2</span></div>
+<h4>「灾难产业」保险欺诈疑云</h4>
+<div class="en-t">Pyongyang’s Catastrophe Industry</div>
+<p>朝鲜民族保险总公司（KNIC）参与国际保险/再保险。最坚实文书涉2005年7月高丽航空直升机事故后的再保险纠纷（伦敦诉讼，Allianz代理再保方）。</p>
+<div class="mixnote">● 保险业务与诉讼 / ◐ 系统性欺诈</div>
+<div class="lim">保险业务与国际诉讼（●）有据；「系统性欺诈与制造灾难」（◐）未证实。</div>
+</div>
+</div></div>
+<div class="level" id="lvV">
+<div class="level-head"><div class="lv-roman">V</div>
+<div class="lv-tt"><h3>被遗忘的档案</h3><div class="en">The Forgotten Files · FILES 066–081</div></div>
+<div class="lv-stat"><b>16</b> 条 · ●7 ◐9<br><span class="lbar"><i class="d" style="width:43.8%"></i><i class="a" style="width:56.2%"></i></span></div></div>
+<div class="lv-intro">冷战边角档案：难民、叛逃、孤儿、秘密战争与家族分离。16条中7●9◐。本层为「扩展恢复版」——原始完整研究稿未恢复， recovered notes 与新核查笔记分开标注；3条降级、1条升级。</div>
+<div class="cards">
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">066</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 0</span></div>
+<h4>拒绝自由的囚徒</h4>
+<div class="en-t">The Prisoners Who Refused Freedom (1980s–1990s)</div>
+<p>国际特赦1996年报告（ASA 24/006/1996）：在俄朝鲜劳工/难民为避免强制遣返而故意犯罪——宁可坐牢不愿回国；部分俄方人员配合胁迫。</p>
+<div class="lim">难民保护议题而非离散情报行动；个体动机与现象规模不确定，不确立普遍政策。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">067</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 2</span></div>
+<h4>加拿大暗杀阴谋（1982）</h4>
+<div class="en-t">Canadian Assassination Plot (1982)</div>
+<p>1982年2月多伦多逮捕涉刺杀韩国总统全斗焕的「合同」案（James Choi等）；1984年Yanover因关联金融欺诈获刑2年；CRS后续报告收录。</p>
+<div class="mixnote">● 案件与定罪 / ◐ 国家授权</div>
+<div class="lim">需三分：暗杀合同存在、被告金融欺诈、朝鲜国家授权——后者未独立确立；加拿大法院卷宗未获取。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">068</span><span class="rc-badge doc">● 有据/强归因</span><span class="tag">◐→● 升级</span><span class="rc-src">来源 2</span></div>
+<h4>被偷走的中学生</h4>
+<div class="en-t">The Stolen Schoolboys (1977–1978)</div>
+<p>1977–1978年五名韩国高中生被绑架（李敏教、崔承敏、洪建杓、李明宇、金英男）。DNA证据将金英男与横田惠家族关联；国情院2006年4月国会披露。</p>
+<div class="lim">「全部受害者后来从事情报工作」未获国情院确认；其转述的是既往调查陈述。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">069</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 2</span></div>
+<h4>摩萨德平壤秘密任务（1992）</h4>
+<div class="en-t">Mossad&#x27;s Secret Pyongyang Mission (1992)</div>
+<p>1992–1993以色列外交部代表团（Bentsur、Siton）访问平壤，讨论朝鲜对伊朗导弹扩散；JTA同期报道在案。</p>
+<div class="mixnote">● 秘密谈判 / ◐ 摩萨德具体说法</div>
+<div class="lim">外交接触（●）有据；「摩萨德自主行动」的具体说法（◐）未证实——外交部正式访问不等于摩萨德行动。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">070</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 1</span></div>
+<h4>朝鲜的秘密越南战争</h4>
+<div class="en-t">North Korea&#x27;s Secret Vietnam War (1966–1972)</div>
+<p>1966–1972朝鲜军援北越：1967–1969空军直接参战（越朝2000年公开承认）、对韩军心理战部队。Pribbenow研究、1966年议定书、1967年罗马尼亚电报佐证。</p>
+<div class="lim">军援期与直接参战期须区分；两类援助均有档案支撑。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">071</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 4</span></div>
+<h4>穆罕默德·坎苏（郑寿日）间谍案</h4>
+<div class="en-t">Mohamad Ali Kanso (1984–1996)</div>
+<p>檀国大学教授、阿拉伯语学者郑寿日（Muhammad Kansu）1996年7月被安企部揭露为朝鲜工作员；15年刑期改判12年，2000年8月特赦。韩文司法时间线异常完整。</p>
+<div class="lim">原始法院卷宗仍待获取。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">072</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 3</span></div>
+<h4>维也纳「死人」</h4>
+<div class="en-t">Vienna&#x27;s Dead Man (1994–2010)</div>
+<p>前朝鲜上校金钟烈（Kim Jong-ryul，音译，驻奥采购人员）据称1994年「被死亡」后隐匿，2010年重新现身（回忆录《Im Dienst des Diktators》、ORF、LA Times报道）。</p>
+<div class="lim">无原始人事/死亡记录；「假死」情节依赖回忆录与转述。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">073</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 3</span></div>
+<h4>地下家族党</h4>
+<div class="en-t">Underground Family Party (1958–1997)</div>
+<p>安企部1997年11月披露的家族式间谍案：沈正雄（Sim Jeong-ung，音译）1958年经亲属招募，潜入铁路系统（1963）与首尔地铁（1984），1989/1997年恢复接触并泄露人事运输情报；1998年4月判10年。</p>
+<div class="lim">时间线源自机关通报，非独立恢复的人事记录。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">074</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 6</span></div>
+<h4>东方集团孤儿</h4>
+<div class="en-t">The Orphans of the Eastern Bloc (1951–1953)</div>
+<p>朝鲜战争孤儿1951–1959年安置于波兰、罗马尼亚、捷克斯洛伐克等（捷方分两批接收900人，1952年1月政府决议草案在案）。</p>
+<div class="lim">人道/教育项目，非已确立的情报行动；波兰IPN、查理大学、Wilson Center档案支撑。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">075</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 1</span></div>
+<h4>阿萨德化学联系</h4>
+<div class="en-t">Bashar al-Assad&#x27;s Chemical Connection (2017–2018)</div>
+<p>联合国专家小组报告（S/2017/742、S/2018/171附件36）：KOMID与叙利亚SSRC间违禁军事/两用物项转移，2012–2017据报40余批次；美参院听证收录。</p>
+<div class="mixnote">● 违禁转移 / ◐ 直接参与袭击</div>
+<div class="lim">违禁转移（●）与「直接参与化武袭击」（◐）须分开；2018年完整报告未获取。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">076</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 1</span></div>
+<h4>古库拉洪迪（津巴布韦）</h4>
+<div class="en-t">Gukurahundi (1983–1987)</div>
+<p>1980年10月协议、1982年9月前朝鲜完成对津巴布韦第五旅的训练；该旅后在马塔贝莱兰实施屠杀（CCJP 1997、Scarnecchia研究）。</p>
+<div class="lim">暴行在津巴布韦指挥下实施；朝鲜直接指挥暴行未确立——外国训练与暴行责任须分开。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">077</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="tag">→◐ 降级</span><span class="rc-src">来源 2</span></div>
+<h4>青瓦台内部渗透</h4>
+<div class="en-t">Inside the Blue House (1990s)</div>
+<p>化名「金国成」者2021年10月BBC访谈声称：1990年代初朝鲜工作员曾潜伏韩国总统府。</p>
+<div class="lim">国情院次日公开否认（「事实无根」）；BBC核实证人身份不等于核实行动主张。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">078</span><span class="rc-badge mix">●/◐ 分项</span><span class="rc-src">来源 3</span></div>
+<h4>47年的沉默</h4>
+<div class="en-t">47 Years of Silence (1962–2009)</div>
+<p>罗马尼亚女性Georgeta Mircioiu 1957年与朝鲜人赵正浩（Cho Jeong-ho，音译）结婚；1962年返罗就医后被拒再入境，书信断于1966/67；2009年罗方收到死亡证明称其2004年死亡。</p>
+<div class="mixnote">● 强制分离 / ◐ 丈夫拘禁与死亡</div>
+<div class="lim">国家强制分离（●）有据；丈夫被拘与死亡情节（◐）未证实；核心是家庭分离而非情报行动。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">079</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="tag">→◐ 降级</span><span class="rc-src">来源 1</span></div>
+<h4>「错认使馆」失踪案</h4>
+<div class="en-t">The Wrong Embassy (1979)</div>
+<p>韩国教师高相文（Ko Sang-mun，音译）1979年4月在奥斯陆失踪：「出租车/使馆错认绑架」说与朝鲜「自愿越北」说对立；国际特赦与UN WGAD先后介入。</p>
+<div class="lim">WGAD 1997年因来源未答复而结案；挪方调查与原始记录未获取。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">080</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="tag">→◐ 降级</span><span class="rc-src">来源 1</span></div>
+<h4>「杀妻或叛逃」</h4>
+<div class="en-t">Kill Your Wife or Defect (1996)</div>
+<p>1996年1月朝鲜驻赞比亚外交官玄成一夫妇申请庇护并抵韩，韩国回溯报道确立。</p>
+<div class="lim">「命令杀妻」的戏剧性指控无佐证；1996年原始公告日期需核对。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">081</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 5</span></div>
+<h4>隐形女族长</h4>
+<div class="en-t">Invisible Matriarch (1980–1992)</div>
+<p>李顺实（Lee Sun-sil，音译）被安企部认定为1980–1990年在韩活动的朝鲜高级工作员；1992年10月披露时称62人被捕、约300人被追查、网络跨24城46组织。</p>
+<div class="lim">传记细节高度依赖情报关联证言；「1992」是披露年而非核实居留终点。</div>
+</div>
+</div></div>
+</section>
+<footer><div>源文件：Iceberg_Bibliography_113.pdf（160页 · WeasyPrint 68.0 生成 · @Yussoonn_）<br>解析：pypdf 全文提取 → 113条结构化 → 中文标注 → 本卷宗；全部计数由数据计算。</div><div class="fs">冰山卷宗 · NK-113 · 二〇二六年十二月三十日</div></footer>
+</div>
+</nav><div class="wrap">
+<div class="cover" style="padding:34px 40px 28px;">
+<div class="stamp" style="width:104px;height:104px;"><span class="s1">下册</span><span class="s2">NK-113 · 全三册</span><span class="s3">公开源汇编</span></div>
+<div class="kicker">DOCUMENTARY REFERENCE DOSSIER · 文献参考卷宗</div>
+<h1 style="font-size:31px;">朝鲜情报与国家秘密活动「冰山」<span class="thin">第VI–VII层 · 082–113 · 审计</span></h1>
+<p class="subtitle">基于 @Yussoonn_ 编著160页书目汇编（2026年12月）的结构化中文摘要。全部保留原文 ●/◐ 证据分级；研究截止2026-12-20。本册为三册之一，合计覆盖113条档案。</p>
+</div>
+<section id="dossier"><div class="sec-head"><span class="sec-no">SEC.05</span><h2>七层档案全录 · 113条</h2><span class="en">The Complete Register</span></div>
+<p class="lead">按原文编号与层级排列。每条含：中文标题（部分人名为音译，已标注）、原文英文标题、编者分级、中文概述与「限定」要点。来源数为该条正文引用URL数（含重复）。</p>
+<div class="level" id="lvVI">
+<div class="level-head"><div class="lv-roman">VI</div>
+<div class="lv-tt"><h3>深渊</h3><div class="en">The Abyss · FILES 082–097</div></div>
+<div class="lv-stat"><b>16</b> 条 · ●8 ◐8<br><span class="lbar"><i class="d" style="width:50.0%"></i><i class="a" style="width:50.0%"></i></span></div></div>
+<div class="lv-intro">跨国绑架、拘禁实验指控、归国运动、逃兵家庭与档案移交。16条中8●8◐。同为恢复版；UN COI详细报告（A/HRC/25/CRP.1）是本层证据主干。最耸动的条目（人体实验、83号医院）恰恰是◐。</div>
+<div class="cards">
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">082</span><span class="rc-badge doc">● 有据/强归因</span><span class="tag">◐→● 升级</span><span class="rc-src">来源 5</span></div>
+<h4>多伊娜·邦贝亚失踪案</h4>
+<div class="en-t">Doina Bumbea Disappearance (1978)</div>
+<p>罗马尼亚艺术家1978年在意大利失踪（据称经「画商」中介），后在朝与美军逃兵Dresnok结婚生子；UN COI审查罗方交涉与朝方否认（CRP.1 paras.973–974）；影像记录支持家庭存在。</p>
+<div class="lim">1997年病亡无死亡证明；Jenkins称婚姻系强加；UN小节标题1979与正文1978不一致。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">083</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 4</span></div>
+<h4>黎巴嫩女性绑架案</h4>
+<div class="en-t">Lebanese Women Abductions (1978)</div>
+<p>1978年7月四名黎巴嫩女性被「日本秘书职位」诱骗至朝鲜；两人在贝尔格莱德逃脱，其余经1979年谈判获释；一人（Siham Shraiteh）与美军逃兵Parrish生育后返黎。</p>
+<div class="lim">UN para.965与HRNK记录在案；后来「自愿返回」不确立最初旅程自愿。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">084</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 6</span></div>
+<h4>马来西亚失踪女性</h4>
+<div class="en-t">Malaysia&#x27;s Missing Women (1978)</div>
+<p>1978年8月20日五名女性（四马籍一新籍）在新加坡失踪，涉职业介绍中介安排；崔银姬与Jenkins提供间接/试探性证据。</p>
+<div class="lim">Jenkins照片辨认不确定；新加坡称无记录、马来西亚未答复；朝鲜关联仍属假设而非司法确立。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">085</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 2</span></div>
+<h4>平城人体实验</h4>
+<div class="en-t">Pyongsong — Human Experimentation (1979)</div>
+<p>匿名前化学家2004年向Demick（LA Times）证述1979年目睹平城附近囚犯实验；另有前拘禁官员权赫2004年说法与2002年「囚犯转移文件」。</p>
+<div class="lim">三条证据流互不独立佐证；文件真实性有争议；朝鲜否认；具体事件未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">086</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 9</span></div>
+<h4>「地上乐园」归国运动</h4>
+<div class="en-t">Paradise on Earth (1959–1984)</div>
+<p>1959–1984约93,340名在日朝鲜人及日本配偶移居朝鲜（「地上乐园」宣传）；红十字会与两国政府参与安排。2026年1月26日东京地院判赔四名原告8800万日元，OHCHR欢迎。</p>
+<div class="lim">欺骗性承诺与离境限制，与最初自愿申请须分开；多数参与者原籍韩国南部、从未在朝生活。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">087</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 4</span></div>
+<h4>83号医院</h4>
+<div class="en-t">Hospital 83</div>
+<p>UN COI para.328记录前高级安全官员关于两次转送「83号医院」的证述；实验目的由医务人员转述而非直接目睹；另有NKHR 2013「岛屿设施」残障者实验指控。</p>
+<div class="lim">委员会明确表示无法证实；岛屿设施与83号医院关系不明；机构与实验均未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">088</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 4</span></div>
+<h4>捏造的暗杀阴谋</h4>
+<div class="en-t">The Fabricated Assassination Plot (1990s–2000s)</div>
+<p>脱北者报道：1990年代末保安部门政治局局长蔡文德（Chae Mun-tok，音译）在深化组调查中捏造「朝鲜战争期刺杀金日成阴谋」，随后本人被杀、下属入狱。</p>
+<div class="lim">更大范围清洗有多源支持；此具体阴谋依赖脱北者证言（Gause/HRNK、读卖周刊2008）。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">089</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 8</span></div>
+<h4>平壤的囚徒宣传员</h4>
+<div class="en-t">Pyongyang&#x27;s Imprisoned Propagandists (1967–1974)</div>
+<p>委内瑞拉诗人Alí Lameda与法国翻译Sédillot 1966年起在平壤做外文出版，1967年9月双双被捕；Lameda判20年劳教，国际特赦1974年列为良心犯；委罗外交斡旋促成1974年释放。</p>
+<div class="lim">Sédillot死于朝鲜未能返法；后期出版物日期有出入；特赦1979年报告为关键一手记录。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">090</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 6</span></div>
+<h4>被禁止的血脉</h4>
+<div class="en-t">The Forbidden Bloodline (1990s–2017)</div>
+<p>对侏儒症者的隔离与生育控制指控：KINU 2012白皮书、UN COI paras.326–330记录；亦有设施关闭、做法改变与婚育的相反证述。</p>
+<div class="lim">歧视有据、系统性绝育未解；2017年特别报告员访问受限；「被禁止的血脉」是编辑用语非政策名。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">091</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 11</span></div>
+<h4>爱泼斯坦「平壤档案」</h4>
+<div class="en-t">Epstein&#x27;s Pyongyang Files (2013–2018)</div>
+<p>2026年文件披露：Epstein–Colom通信（2013-12-06）、Richardson提案（2016-10-17）、Stern通信（2018-06-12）提及可能访朝与接触朝领导层。</p>
+<div class="lim">●仅保留于「通信存在」：不确立成行、投资、领导人会晤或情报关系；通信中出现姓名不等于犯罪；重叠副本非独立交换；原始文件待认证。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">092</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 2</span></div>
+<h4>奥姆真理教「平壤逃亡」</h4>
+<div class="en-t">Aum Shinrikyo — The Pyongyang Escape</div>
+<p>奥姆成员北川和美（Kitagawa Kazumi，音译）2003年8月经中国入朝寻求庇护，日朝10月确认其在朝；前公安调查厅官员称其2000–2001曾提供奥姆情报；2005年11月返日。</p>
+<div class="lim">居留确立；情报相关情节未解；成员身份不确立其参与奥姆犯罪或教团与朝鲜的机构联系。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">093</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 6</span></div>
+<h4>饥荒中的宴会</h4>
+<div class="en-t">Banquets During the Famine (1997)</div>
+<p>意大利厨师Furlanis与Macchia 1997年（大饥荒期间）赴朝培训金正日关联厨师；Furlanis 1999年Limes杂志第一手记述；FAO/WFP独立记录人道危机。</p>
+<div class="lim">「私人宴会」的后世描述超出最坚实证据（烹饪培训）；FAO/WFP不佐证厨师活动。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">094</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 7</span></div>
+<h4>红色高棉档案</h4>
+<div class="en-t">The Khmer Rouge Archives (1974–2004)</div>
+<p>西哈努克1970年后居留北京/平壤；英萨利与乔森潘1974年5月29日信件2004年8月公开；其档案捐赠法国远东学院（Fonds 665 AP，约43.5延米）与Monash。</p>
+<div class="lim">档案来源与移交有据；1974年信件原件影印与条目号未恢复。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">095</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 7</span></div>
+<h4>逃兵的孩子</h4>
+<div class="en-t">Children of the Deserters (1960s–1980s)</div>
+<p>四名美军逃兵（Dresnok/Abshier/Parrish/Jenkins）与被绑架/外籍女性所生子女；Jenkins与曾我瞳1980年结婚、2004年携女赴日团聚（曾我为日方认定绑架受害者）。</p>
+<div class="lim">Jenkins称当局欲利用子女语言文化背景从事情报工作——招募指控未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">096</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 3</span></div>
+<h4>黄海道地下教会</h4>
+<div class="en-t">Hwanghae&#x27;s Underground Church (1990s)</div>
+<p>前安全官员证述：1990年代初黄海南道安岳郡逮捕86名地下基督徒，部分被杀、部分转政治拘禁；最早可识别来源为2001年6月15日韩联社（KINU 2006引用）。</p>
+<div class="lim">更广泛宗教迫害有据，此具体事件未证实；不同黄海道证言不可合并为同一行动。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">097</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 122</span></div>
+<h4>琼斯镇朝鲜联系</h4>
+<div class="en-t">Jonestown&#x27;s North Korean Connection (1978)</div>
+<p>FBI RYMUR档案（89-4286）与SDSU收藏：1978年人民圣殿教在圭亚那与朝鲜外交官接触备忘录（3月17日、4月2日、8月10日等），讨论迁居朝鲜可能。</p>
+<div class="lim">●仅保留于「外交接触与迁居讨论」：未达成协议，亦考虑其他目的地；无任何证据将朝鲜与琼斯镇死亡事件关联。</div>
+</div>
+</div></div>
+<div class="level" id="lvVII">
+<div class="level-head"><div class="lv-roman">VII</div>
+<div class="lv-tt"><h3>不归点</h3><div class="en">The Point of No Return · FILES 098–113</div></div>
+<div class="lv-stat"><b>16</b> 条 · ●1 ◐15<br><span class="lbar"><i class="d" style="width:6.2%"></i><i class="a" style="width:93.8%"></i></span></div></div>
+<div class="lv-intro">清洗、收容所、饥荒指控与未解死亡。16条中15◐1●（仅107杀婴有UN调查确立）。本层为重构版，非逐字原稿；编者审计：15条维持、1条降级（109）、0条升级。深水区的主体是证言与线索，不是已证实的秘密。</div>
+<div class="cards">
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">098</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 3</span></div>
+<h4>张成泽家族清洗</h4>
+<div class="en-t">The Jang Family Purge (2013–2014)</div>
+<p>张成泽2013年12月被免职、12月12日处决（朝鲜公开承认审判与处决）；2013–2014报道指更大范围清洗涉其亲属与亲信（驻古巴、马来西亚大使等）。</p>
+<div class="lim">核心处决有据；具体家族成员处决未经独立证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">099</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 4</span></div>
+<h4>「9·27」儿童收容设施</h4>
+<div class="en-t">Directive 9/27 — Children Behind Closed Doors (1997–1998)</div>
+<p>大饥荒期据称设立「9·27收容所」安置流浪儿童（kkotjebi／꽃제비）与其他流离者；1990年代末人道组织报告其存在；国际机构难以接触官方福利体系外儿童。</p>
+<div class="lim">原始指令未获取；设施条件与死亡情况部分确立、部分未解。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">100</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 3</span></div>
+<h4>未能抵达大海的一家人</h4>
+<div class="en-t">The Family That Never Reached the Sea (1974–1995)</div>
+<p>赵浩平（Cho Ho Pyong，音译）一家1962年自日归国；据报1967年赵被拘、1973年妻子最后通信；朝方称一家1974年死亡；国际特赦1995年7月/12月发布专项调查。</p>
+<div class="lim">失踪与「官方死亡说法」均未解决；三名子女姓名在恢复文档中未识别。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">101</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 3</span></div>
+<h4>两江道「神秘云」</h4>
+<div class="en-t">Ryanggang — The Mysterious Cloud (2004)</div>
+<p>2004年9月两江道异常云团引发重大爆炸/核试猜测（9月12日国际关注公开化）；朝鲜称水电施工爆破；后续评估倾向气象解释。</p>
+<div class="lim">原始现象未识别；事件发生于核谈判敏感期，英韩美多方表态在案。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">102</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 4</span></div>
+<h4>霍乱「生物战」指控</h4>
+<div class="en-t">Cholera — The Biological Warfare Allegations</div>
+<p>1969年韩国霍乱流行；1970年初「朝鲜订购细菌培养物」报道引发蓄意投毒怀疑；WHO与日方调查介入；医学界病原体争论与冷战安全指控纠缠。</p>
+<div class="lim">生物战指控未获证实；需区分流行病学事实、学术分歧与政治指控。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">103</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 3</span></div>
+<h4>「死后处决」</h4>
+<div class="en-t">Executed After Death (2023)</div>
+<p>Daily NK 2023年11–12月报道（12月6日英文调查）：匿名线人称死亡政治犯遭蓄意毁损躯体，被解读为「延伸至死后的惩罚」。</p>
+<div class="lim">拘禁中死亡与隐瞒已被广泛调查；此具体指控为匿名证言、独立未证实。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">104</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 4</span></div>
+<h4>11号管理所「三代连坐」</h4>
+<div class="en-t">Camp 11 — Three Generations Condemned</div>
+<p>咸镜北道镜城郡政治犯收容所，据称1989年关闭；前警卫（KINU 1996、HRNK访谈）描述连坐拘禁与严重侵害；「三代受罚」个案涉1983–1986。</p>
+<div class="lim">具体处决缺乏独立佐证；早期草稿中个别人物关系（李顺玉与前警卫）需核对。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">105</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 3</span></div>
+<h4>被历史抹去的部长</h4>
+<div class="en-t">A Minister Erased from History (2010)</div>
+<p>铁道相金勇三（Kim Yong-sam，音译）1998年就任、2008年去职；处决报道日期冲突（UN文书2009年9月 vs RFA 2010年3月）；2010年7月传其著作被没收。</p>
+<div class="lim">处决与文学查禁均未解决；被引书籍无法获取。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">106</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 5</span></div>
+<h4>丰溪里「隐形核受害者」</h4>
+<div class="en-t">Punggye-ri — Invisible Nuclear Victims (2006–Present)</div>
+<p>2006–2017六次核试验（CTBTO监测确认）；2017–2018对40名脱北者体检、2023年TJWG环境风险评估引发辐射健康关切；后续医学调查与政府披露持续。</p>
+<div class="lim">核试验确立；医学因果（辐射→疾病）未确立；体检样本与剂量重建有限。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">107</span><span class="rc-badge doc">● 有据/强归因</span><span class="rc-src">来源 3</span></div>
+<h4>「种族纯洁」名义下的杀婴</h4>
+<div class="en-t">Infanticide in the Name of Racial Purity</div>
+<p>UN COI（2014）与OHCHR（2020）记录：被强制遣返的怀孕女性在拘禁中遭强制堕胎与杀婴，尤以「涉中国男性怀孕」为甚；保卫/保安与医务人员涉案。</p>
+<div class="lim">国际调查确立侵害存在；完整发生率未知。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">108</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 1</span></div>
+<h4>伏龙芝清洗</h4>
+<div class="en-t">The Frunze Purge (1993–1998)</div>
+<p>苏联解体后留苏（伏龙芝军事学院）军官据报遭政治调查与清洗；UN COI记录1993年2月–1998年间处决指控；背景为经济恶化与权力过渡。</p>
+<div class="lim">清洗有实质证据；「伏龙芝政变阴谋」真伪与处决总数未解——真政变还是整合借口有争议。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">109</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="tag">●→◐ 降级</span><span class="rc-src">来源 5</span></div>
+<h4>「制造浩劫」</h4>
+<div class="en-t">Manufactured Devastation (1995–1998)</div>
+<p>1995–1998饥荒为经济、农业、制度与环境多因叠加；MSF 1998年9月撤离；Fiona Terry 2001年出书指控援助被操纵。</p>
+<div class="lim">特定「洪水操纵」指控未证实；当代农业评估确立灾害与结构性弱点。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">110</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 3</span></div>
+<h4>平壤「食人档案」</h4>
+<div class="en-t">Pyongyang’s Cannibalism Files (1990s–2011)</div>
+<p>饥荒期难民证述极端剥夺与孤立食人事件；2011年6月韩国传教团体（迦勒宣教团）公开「警察内部手册」，2014年UN COI另行记录饥荒相关证言。</p>
+<div class="lim">「手册」未经认证；具体指控未完全核实；文件物证与证言须分开评估。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">111</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 7</span></div>
+<h4>哈巴罗夫斯克越境谋杀</h4>
+<div class="en-t">Khabarovsk — Murder Beyond the Border</div>
+<p>1995年3月韩裔美国传教士夫妇在哈巴罗夫斯克被杀；朝鲜伐木工宋昌根（Song Chang Keun，音译；1994年逃离伐木场）被拘讯；1995年7–8月「移交朝鲜方面羁押」说法冲突；国际特赦12月发布调查。</p>
+<div class="lim">凶杀确立；刑事归因与难民最终命运未解；伐木营胁迫环境有广泛记录。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">112</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 7</span></div>
+<h4>16号管理所「无幸存证人」</h4>
+<div class="en-t">Camp 16 — No Surviving Witnesses (1980s–1990s)</div>
+<p>火星政治犯收容所（咸镜北道）；前安全官员「李某」2013年11月接受国际特赦访谈（12月5日发布），描述1980年代至1990年代中服役期间的严重侵害。</p>
+<div class="lim">政治拘禁体系有据；此营具体指控依赖单一匿名证言、佐证不完整。</div>
+</div>
+<div class="rc">
+<div class="rc-top"><span class="rc-id deep">113</span><span class="rc-badge alg">◐ 指控/存疑</span><span class="rc-src">来源 7</span></div>
+<h4>法官的女儿</h4>
+<div class="en-t">The Judge’s Daughter (1985)</div>
+<p>1983年仰光爆炸案审判后，参与审理的缅甸法官之女据报约1985年在日留学期间不明原因死亡；1986年12月韩国驻日内瓦大使外交照会提及；2017年4月韩国外交档案公开使指控曝光。</p>
+<div class="lim">死亡与「报复性暗杀」均未解决；原始法医证据不可得。</div>
+</div>
+</div></div>
+</section>
+<section id="rev"><div class="sec-head"><span class="sec-no">SEC.06</span><h2>分级修订审计 · 自我纠错</h2><span class="en">Classification Revision Audit</span></div>
+<p class="lead">原文公开记录了相对早期冰山图的分级修订：<b>3项升级、6项降级</b>。降级集中在「戏剧性指控缺乏佐证」的条目——这是评估该汇编质量的最直接信号：它愿意对自己的耸动标题动刀。</p>
+<table><tr><th style="width:60px">档案</th><th>标题</th><th style="width:64px">层级</th><th style="width:110px">修订</th><th style="width:90px">类型</th><th>依据</th></tr>
+<tr><td class="num">038</td><td><b>万景峰92号</b></td><td>III</td><td class="num" style="color:var(--ok)">◐ → ●</td><td>建议升级</td><td>以日本警方具体调查结论替代泛化怀疑</td></tr>
+<tr><td class="num">068</td><td><b>被偷走的中学生</b></td><td>V</td><td class="num" style="color:var(--ok)">◐ → ●</td><td>升级</td><td>DNA证据与国情院国会披露；「全部成为工作员」说法仍被否定</td></tr>
+<tr><td class="num">082</td><td><b>多伊娜·邦贝亚</b></td><td>VI</td><td class="num" style="color:var(--ok)">◐ → ●</td><td>升级</td><td>失踪与在朝存在获强归因（UN COI审查、影像记录）</td></tr>
+<tr><td class="num">046</td><td><b>「唐吉诃德」辛光洙案</b></td><td>III</td><td class="num" style="color:var(--seal)">● → ◐</td><td>建议降级</td><td>绑架/冒名有据；「文学密码」指控未证实</td></tr>
+<tr><td class="num">048</td><td><b>弹珠机帝国</b></td><td>III</td><td class="num" style="color:var(--seal)">● → ◐</td><td>建议降级</td><td>总额与中央化所有权无依据；族群泛化被剔除</td></tr>
+<tr><td class="num">077</td><td><b>青瓦台内部渗透</b></td><td>V</td><td class="num" style="color:var(--seal)">● → ◐</td><td>降级</td><td>国情院次日公开否认（「事实无根」）</td></tr>
+<tr><td class="num">079</td><td><b>「错认使馆」失踪案</b></td><td>V</td><td class="num" style="color:var(--seal)">● → ◐</td><td>降级</td><td>UN WGAD因来源未答复结案；绑架说与自愿说对立</td></tr>
+<tr><td class="num">080</td><td><b>「杀妻或叛逃」</b></td><td>V</td><td class="num" style="color:var(--seal)">● → ◐</td><td>降级</td><td>叛逃有据；「杀妻命令」无佐证</td></tr>
+<tr><td class="num">109</td><td><b>「制造浩劫」</b></td><td>VII</td><td class="num" style="color:var(--seal)">● → ◐</td><td>降级</td><td>特定「洪水操纵」指控未证实；饥荒为多因叠加</td></tr>
+</table>
+<div class="caveat" style="margin-top:14px"><b>第VII层终审审计（原文）</b>：16条中15条维持、1条降级（109「制造浩劫」）、0条升级；最终分布 1●（6.25%）/ 15◐（93.75%）。原文强调：该百分比不是统计概率；分级针对核心主张，不否认关联历史事件本身的真实性。</div>
+</section>
+<section id="gap"><div class="sec-head"><span class="sec-no">SEC.07</span><h2>标题与证据的落差 · 十条对照</h2><span class="en">Headline vs. Evidence</span></div>
+<p class="lead">冰山图的传播力来自标题，汇编的价值在于把标题压回证据。以下十条是落差最大者——<b>右列才是文档实际确立的内容</b>。</p>
+<table class="contrast"><tr><th style="width:56px">档案</th><th style="width:190px">标题</th><th style="width:220px">标题暗示</th><th>文档实际确立</th></tr>
+<tr><td class="num">091</td><td><b>爱泼斯坦「平壤档案」</b></td><td>暗示 Epstein 与朝鲜存在情报关系</td><td>●仅保留于「通信存在」：2013–2018通信讨论可能的接触与访朝；不确立成行、投资、领导人会晤或情报关系；原始文件待认证</td></tr>
+<tr><td class="num">097</td><td><b>琼斯镇朝鲜联系</b></td><td>暗示朝鲜卷入琼斯镇惨案</td><td>●仅保留于外交接触与迁居讨论（FBI RYMUR档案）；未达成协议；无任何证据将朝鲜与死亡事件关联</td></tr>
+<tr><td class="num">110</td><td><b>平壤「食人档案」</b></td><td>暗示存在官方食人记录</td><td>◐：2011年公开的「警察内部手册」未经认证；难民证言记录极端剥夺与孤立事件；文件物证与证言须分开</td></tr>
+<tr><td class="num">085</td><td><b>平城人体实验</b></td><td>暗示国家人体实验计划</td><td>◐：匿名化学家证述、前官员说法、争议文件三条证据流互不独立佐证；朝鲜否认；具体事件未证实</td></tr>
+<tr><td class="num">102</td><td><b>霍乱「生物战」</b></td><td>暗示朝鲜蓄意投毒</td><td>◐：生物战指控未获证实；WHO与日方调查介入；流行病学争论与冷战政治指控纠缠</td></tr>
+<tr><td class="num">080</td><td><b>「杀妻或叛逃」</b></td><td>暗示下达杀妻命令</td><td>◐（降级）：1996年赞比亚外交官叛逃有据；戏剧性命令指控无佐证</td></tr>
+<tr><td class="num">077</td><td><b>青瓦台内部渗透</b></td><td>暗示总统府被渗透</td><td>◐（降级）：BBC访谈主张遭国情院次日公开否认；证人身份核实≠行动主张核实</td></tr>
+<tr><td class="num">064</td><td><b>平壤精英性交易网络</b></td><td>暗示体制性性剥削网络</td><td>◐：RFA单一匿名源报道；不确立大学机构责任；不得点名未具名个人</td></tr>
+<tr><td class="num">092</td><td><b>奥姆真理教「平壤逃亡」</b></td><td>暗示教团与国家联系</td><td>◐：成员在朝居留确立；情报相关情节未解；成员身份不确立教团与朝鲜的机构联系</td></tr>
+<tr><td class="num">095</td><td><b>逃兵的孩子</b></td><td>暗示儿童间谍培养计划</td><td>◐：逃兵家庭与绑架受害者婚姻有据；Jenkins「子女被招募从事情报」指控未证实</td></tr>
+</table></section>
+<section id="src"><div class="sec-head"><span class="sec-no">SEC.08</span><h2>来源生态 · 证据从哪里来</h2><span class="en">Source Ecosystem</span></div>
+<p class="lead">按正文引用URL域名统计（含重复引用，共384次、130个域名）。联合国档案库、韩联社、国际特赦、美国司法部构成前四根支柱。</p>
+<div class="panel">
+<div class="dom-row"><span class="dn">digitallibrary.un.org</span><span class="dom-bar"><i style="width:100.0%"></i></span><span class="dc">25</span></div>
+<div class="dom-row"><span class="dn">yna.co.kr</span><span class="dom-bar"><i style="width:92.0%"></i></span><span class="dc">23</span></div>
+<div class="dom-row"><span class="dn">amnesty.org</span><span class="dom-bar"><i style="width:72.0%"></i></span><span class="dc">18</span></div>
+<div class="dom-row"><span class="dn">justice.gov</span><span class="dom-bar"><i style="width:60.0%"></i></span><span class="dc">15</span></div>
+<div class="dom-row"><span class="dn">jonestown.sdsu.edu</span><span class="dom-bar"><i style="width:52.0%"></i></span><span class="dc">13</span></div>
+<div class="dom-row"><span class="dn">seoul.ohchr.org</span><span class="dom-bar"><i style="width:48.0%"></i></span><span class="dc">12</span></div>
+<div class="dom-row"><span class="dn">mofa.go.jp</span><span class="dom-bar"><i style="width:44.0%"></i></span><span class="dc">11</span></div>
+<div class="dom-row"><span class="dn">fao.org</span><span class="dom-bar"><i style="width:40.0%"></i></span><span class="dc">10</span></div>
+<div class="dom-row"><span class="dn">latimes.com</span><span class="dom-bar"><i style="width:36.0%"></i></span><span class="dc">9</span></div>
+<div class="dom-row"><span class="dn">hrnk.org</span><span class="dom-bar"><i style="width:36.0%"></i></span><span class="dc">9</span></div>
+<div class="dom-row"><span class="dn">upi.com</span><span class="dom-bar"><i style="width:28.0%"></i></span><span class="dc">7</span></div>
+<div class="dom-row"><span class="dn">nknews.org</span><span class="dom-bar"><i style="width:28.0%"></i></span><span class="dc">7</span></div>
+<div class="dom-row"><span class="dn">ucpress.edu</span><span class="dom-bar"><i style="width:24.0%"></i></span><span class="dc">6</span></div>
+<div class="dom-row"><span class="dn">nkfootprints.tjwg.org</span><span class="dom-bar"><i style="width:24.0%"></i></span><span class="dc">6</span></div>
+</div>
+<div class="catgrid">
+<div class="catbox"><div class="cv">144</div><div class="ck">媒体与其他</div></div>
+<div class="catbox"><div class="cv">63</div><div class="ck">韩国政府/媒体</div></div>
+<div class="catbox"><div class="cv">62</div><div class="ck">NGO/倡导/专业媒体</div></div>
+<div class="catbox"><div class="cv">54</div><div class="ck">联合国系统</div></div>
+<div class="catbox"><div class="cv">42</div><div class="ck">学术/档案</div></div>
+<div class="catbox"><div class="cv">32</div><div class="ck">美欧政府</div></div>
+<div class="catbox"><div class="cv">13</div><div class="ck">日本官方</div></div>
+</div>
+<p class="note" style="margin-top:8px">域名分类为编者粗略映射（评估性），韩国政府/媒体合并计数；「学术/档案」含大学出版社、Wilson Center、SDSU琼斯镇收藏等。jonestown.sdsu.edu 的高频主要来自097条的FBI/SDSU档案书目。</p>
+<div class="panel" style="margin-top:18px"><h3>基础文献（原文各层共同依赖）</h3><ul>
+<li>联合国人权理事会COI：《朝鲜人权状况调查报告》A/HRC/25/63 及详细调查报告 A/HRC/25/CRP.1（2014-02-07；Kirby、Biserko、Darusman三委员）。<a href="https://digitallibrary.un.org/record/766462">联合国档案库</a></li>
+<li>国际特赦：ASA 24/12/95《闭门之后的人权侵害》（1995）、ASA 24/006/1996（在俄朝鲜劳工）、ASA 24/002/1979（Lameda回忆录）。</li>
+<li>OHCHR：《被拘禁朝鲜女性人权侵害》专题报告（2020）；强迫失踪问题工作组历年意见。</li>
+<li>美国司法部/财政部/国务院：2018/2020/2021朝鲜黑客起诉、2019 Lazarus子群制裁、311条行政认定、BAT案DPA。</li>
+<li>日本外务省绑架问题档案、警察厅警察白书；韩国统一部机构人名录、国情院披露、法院判决。</li>
+<li>FBI RYMUR 89-4286 琼斯镇调查收藏（vault.fbi.gov/jonestown）与SDSU特藏。</li>
+<li>NGO/研究：HRNK（Gause）、KINU白皮书、TJWG、EJF、GI-TOC（Rademeyer）、NKHR；学术：Steinhoff、Samuels、Pribbenow（Wilson Center）、Scarnecchia、Tertitskiy。</li>
+</ul></div></section>
+<section id="warn"><div class="sec-head"><span class="sec-no">SEC.09</span><h2>结语 · 阅读警示</h2><span class="en">Caveats &amp; Closing</span></div>
+<div class="warns">
+<div class="warn">本卷宗是书目汇编的二次中文摘要。所有●/◐为原文编者分级，非本卷宗独立认证；原文自述「不构成对历史主张的新认证」。引用本卷宗时请连带引用原文限定。</div>
+<div class="warn">第V–VII层为恢复版/重构版，原始完整研究稿未恢复；部分URL片段、页码与档案标识符未验证。涉及这三层的转述必须保留「恢复版」限定。</div>
+<div class="warn">◐层包含极端指控（人体实验、食人、生物战、死后毁尸、系统性绝育）。文档本身将其标为未证实/未决；本卷宗照实呈现其证据状态，不升级、不渲染、不作为事实引用。</div>
+<div class="warn">制裁列名与起诉不是定罪；联合国转发政府指控不是联合国独立认定；同源重复报道不是独立佐证。这三条是原文方法论的底线，也是阅读任何朝鲜相关报道的底线。</div>
+<div class="warn">2026年事件（011 Binance被盗、086东京地院判决、014统一战线部改组等）依文档转述；本沙箱网络策略限制外部原文访问，未独立复核。研究截止2026-12-20，第I层复核2026-12-23。</div>
+<div class="warn">部分人名为音译（已标注），原文未提供汉字；不得据◐条目对号入座真实个人，不得将本卷宗用于针对任何个人的排查或指控。</div>
+<div class="warn">证据四分法沿用本工作空间CTI纪律：●≈Fact/强归因，◐≈Claim/Lead，SEC.01与SEC.04的编者判断为Assessment。聚合摘要最容易把Claim误升为Fact——本卷宗以「限定」栏逐条压制这一倾向。</div>
+</div>
+<p class="lead" style="margin-top:22px"><b>一句话结论</b>：这份160页汇编描绘的「全景」，与其说是朝鲜秘密活动的确证清单，不如说是一张<b>证据地图</b>——它标出了哪些活动已被司法与制裁文书钉死（网络盗窃、绑架、非法经济、机构谱系），哪些仍停留在证言与线索的深水区（第VII层93.75%未决）。冰山越深，越需要克制。</p>
+</section>
+<div class="caveat" style="margin-top:26px"><b>分册说明</b>：因渲染长度限制，本卷宗分三册呈现——上册（摘要·方法论·冰山全景·主题横切·第I–II层）、中册（第III–V层）、下册（第VI–VII层·修订审计·标题对照·来源生态·阅读警示）。三册合计覆盖全部113条；完整单文件存于 reports/iceberg113-dossier.html。</div>
+<footer><div>源文件：Iceberg_Bibliography_113.pdf（160页 · WeasyPrint 68.0 生成 · @Yussoonn_）<br>解析：pypdf 全文提取 → 113条结构化 → 中文标注 → 本卷宗；全部计数由数据计算。</div><div class="fs">冰山卷宗 · NK-113 · 二〇二六年十二月三十日</div></footer>
+</div>
+</body></html>
